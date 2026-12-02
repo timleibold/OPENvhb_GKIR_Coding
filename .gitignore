@@ -1,0 +1,11 @@
+Archiv/
+/.obsidian/
+.env
+~$*
+
+# Zwischendateien der Videovertonung
+#Grafiken_Code/_ton/
+__pycache__/
+
+# Aufbereitete eigene Sprachaufnahmen (aus Grafiken_Code/Sprachaufnahmen neu erzeugbar)
+Grafiken_Code/_ton/*/eigen/

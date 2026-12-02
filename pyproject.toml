@@ -1,15 +1,19 @@
 [project]
 name = "openvhb-legalai-coding"
 version = "0.1.0"
-description = "Add your description here"
+description = "Begleitcode zum OPEN vhb-Kurs „Generative KI im Recht“"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "google-genai>=3.6.1",
     "ipykernel>=7.4.0",
-    "mcp>=2.3,<3",
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.5",
+    "matplotlib>=3.11.2",
     "openai>=3.62.2",
     "pandas>=3",
-    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
     "scikit-learn>=1.9.1",
-    "scipy>=1.18.1",
+    "tiktoken>=0.14.0",
 ]
