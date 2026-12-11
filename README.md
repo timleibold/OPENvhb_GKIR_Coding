@@ -69,6 +69,7 @@ Die Spalte „Voraussetzung“ zeigt, was ein Notebook außer Python braucht. No
 | Notebook | Thema | Voraussetzung | |
 |---|---|---|---|
 | `Code/vektorsierung_von_text.ipynb` | Text in Vektoren umwandeln | Gemini-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FCode%2Fvektorsierung_von_text.ipynb) |
+| `B3.9_Vektorsemantischer_Aehnlichkietsvergleich.ipynb` | Kosinus-Ähnlichkeit und semantische Suche mit Gemini-Embeddings | Gemini-Schlüssel (kostenlos, siehe [Abschnitt 5](#gemini-api-schlüssel-in-google-ai-studio-erstellen-kostenloser-einstieg)) | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkietsvergleich.ipynb) |
 | `Code/semantische_suche.ipynb` | Semantische Suche mit Embeddings | Gemini- und OpenAI-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FCode%2Fsemantische_suche.ipynb) |
 | `bverfg_rag.ipynb` | Aufbereitung des BVerfGE-Datensatzes | Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2Fbverfg_rag.ipynb) |
 
@@ -258,6 +259,26 @@ Einige Notebooks schicken Anfragen an die Sprachmodelle von OpenAI oder Google (
 |---|---|---|
 | OpenAI | <https://platform.openai.com/api-keys> | `OPENAI_API_KEY` |
 | Google Gemini | <https://aistudio.google.com/apikey> | `GEMINI_API_KEY` |
+
+### Gemini-API-Schlüssel in Google AI Studio erstellen (kostenloser Einstieg)
+
+Für den Einstieg empfehlen wir Google: Die Gemini API hat ein kostenloses Kontingent, das für die Kursnotebooks (etwa B3.9) in der Regel ausreicht. Sie brauchen dafür nur ein Google-Konto, keine Zahlungsart.
+
+1. Öffnen Sie <https://aistudio.google.com/apikey> und melden Sie sich mit Ihrem Google-Konto an. Beim ersten Aufruf bestätigen Sie die Nutzungsbedingungen.
+2. Neue Konten erhalten automatisch ein Standardprojekt und oft schon einen ersten Schlüssel. Sonst klicken Sie auf **„Create API key“** und wählen im Dialog ein Projekt aus oder legen eines an. Jeder Schlüssel gehört zu einem Google-Cloud-Projekt.
+   *Sie nutzen Google Cloud bereits?* Dann legt AI Studio kein Projekt automatisch an. Importieren Sie ein bestehendes Projekt über **„Projects“ → „Import projects“** und erstellen Sie den Schlüssel danach auf der Seite **„API Keys“**.
+3. Kopieren Sie den Schlüssel und tragen Sie ihn lokal in Ihre Datei `.env` ein (siehe [Schritt 4](#schritt-4-api-schlüssel-hinterlegen)): `GEMINI_API_KEY=...`. In Binder geben Sie ihn zu Beginn jeder Sitzung verdeckt ein (siehe [Abschnitt 4](#api-schlüssel-in-binder-eingeben)); das Notebook B3.9 fragt ihn selbst ab.
+4. Empfohlen: Ist der Schlüssel als „Unrestricted“ markiert, beschränken Sie ihn auf die Gemini API. Fahren Sie dazu mit der Maus über den Schlüssel, klicken Sie auf **„Add restrictions“**, wählen Sie **„Restrict to Gemini API only“** und bestätigen Sie mit **„Restrict key“**.
+
+Die Python-Bibliothek `google-genai` liest den Schlüssel aus `GEMINI_API_KEY` oder `GOOGLE_API_KEY`. Sind beide gesetzt, hat `GOOGLE_API_KEY` Vorrang. Setzen Sie am besten nur eine der beiden Variablen.
+
+**Was das kostenlose Kontingent bedeutet:**
+
+- Die Zahl der Anfragen pro Minute und pro Tag ist begrenzt. Die Grenzen gelten je Projekt, nicht je Schlüssel, und das Tageskontingent wird um Mitternacht pazifischer Zeit zurückgesetzt. Die aktuellen Werte für Ihr Projekt sehen Sie unter <https://aistudio.google.com/rate-limit>. Erscheint eine Meldung wie `429 RESOURCE_EXHAUSTED`, warten Sie kurz und führen Sie die Zelle erneut aus.
+- Im kostenlosen Kontingent darf Google Ihre Eingaben und die Antworten nach den Nutzungsbedingungen zur Verbesserung seiner Produkte verwenden, auch durch menschliche Prüfer. Für Nutzerinnen und Nutzer im EWR, in der Schweiz und im Vereinigten Königreich sehen die Bedingungen Abweichungen vor. Schicken Sie unabhängig davon **nur öffentliche Texte** (etwa Gesetzeswortlaute) an die API, keine Mandantendaten. Für vertrauliche Daten wäre ein kostenpflichtiges Projekt mit hinterlegter Abrechnung nötig.
+- Welche Modelle kostenlos nutzbar sind, steht auf der Preisseite: <https://aistudio.google.com/docs/pricing>. Das Embedding-Modell `gemini-embedding-001` aus B3.9 gehört dazu (Stand 12/2026).
+
+Weitere Informationen: [Dokumentation zu Google AI Studio und der Gemini API](https://aistudio.google.com/docs), insbesondere [„API keys“](https://aistudio.google.com/docs/api-key) und [„Rate limits“](https://aistudio.google.com/docs/rate-limits).
 
 **Kosten.** Die Nutzung über die API wird nach Verbrauch abgerechnet, getrennt von einem ChatGPT- oder Gemini-Abonnement. Die Anfragen in den Kursnotebooks sind klein. Aktuelle Preise und etwaige kostenlose Kontingente finden Sie auf den Seiten der Anbieter. Setzen Sie im Konto ein Ausgabenlimit, dann kann ein Programmierfehler keine hohe Rechnung verursachen.
 
