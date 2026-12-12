@@ -9,7 +9,7 @@ Für diese Einheit brauchen Sie den lokalen Weg über VS Code (Weg A in der [REA
 | Datei | Inhalt |
 |---|---|
 | `B7.10_Fristrechner.ipynb` | Ein einfaches Werkzeug: Der Agent baut einen Rechner für die Widerspruchs- und die Klagefrist im Verwaltungsrecht mit Oberfläche. Mit vier nachgerechneten Testfällen zur Prüfung. |
-| `B7.11_Korrekturtool.ipynb` | Ein komplexeres Programm: Der Agent baut ein Korrekturtool, das Word-Dokumente mit einem Sprachmodell korrigiert und die Änderungen als Word-Änderungsverfolgung ausgibt; in einer Abwandlung mit einem lokalen Sprachmodell über Ollama. Braucht einen OpenAI-API-Schlüssel oder Ollama. |
+| `B7.11_Korrekturtool.ipynb` | Ein komplexeres Programm: Der Agent baut ein Korrekturtool, das Word-Dokumente mit einem Sprachmodell korrigiert und die Änderungen als Word-Änderungsverfolgung ausgibt; in einer Abwandlung mit einem lokalen Sprachmodell über Ollama. Braucht einen Gemini-API-Schlüssel oder Ollama. |
 
 Die Programme, die der Agent baut, legt er als `.py`-Dateien in diesem Ordner ab.
 

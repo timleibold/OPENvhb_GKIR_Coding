@@ -1,22 +1,26 @@
-# Generative KI im Recht: Begleitcode zu den Coding-Einheiten
+# Generative KI im Recht: Begleitcode
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?urlpath=lab)
 
-Dieses Repository enthält den Programmcode zum OPEN vhb-Kurs „Generative KI im Recht“. Hier liegen alle Einheiten, in denen Sie selbst Code ausführen: die Python-Grundlagen, die semantische Suche mit Entscheidungen des Bundesverfassungsgerichts, ein einfacher Rechercheagent und die Projekte zum agentischen Programmieren.
+Dieses Repository enthält den Programmcode zum OPEN vhb-Kurs „Generative KI im Recht“: die Python-Grundlagen, die semantische Suche in Entscheidungen des Bundesverfassungsgerichts, einen kleinen Rechercheagenten und die Projekte zum agentischen Programmieren.
 
-Der Code steht in **Jupyter-Notebooks** (Dateiendung `.ipynb`). Ein Notebook besteht aus Textabschnitten und Code-Zellen. Jede Code-Zelle führen Sie einzeln aus und sehen das Ergebnis direkt darunter. Sie können den Code verändern und erneut ausführen; geht dabei etwas schief, holen Sie sich die ursprüngliche Fassung einfach wieder.
+Der Code steht in **Jupyter-Notebooks** (Dateiendung `.ipynb`). Ein Notebook besteht aus Textabschnitten und Code-Zellen. Sie führen jede Code-Zelle einzeln aus und sehen das Ergebnis direkt darunter. Programmierkenntnisse brauchen Sie nicht; die Einheit A4 beginnt bei null.
 
-Programmierkenntnisse setzt der Kurs nicht voraus. Die Einheit A4 beginnt bei null.
+**In drei Schritten loslegen**
+
+1. Einen Arbeitsweg wählen: lokal in VS Code oder ohne Installation im Browser mit Binder ([Abschnitt 2](#2-zwei-wege-zum-arbeiten-vs-code-oder-binder)).
+2. Mit A4.1 beginnen. Die Notebooks in A4.1 bis A4.3 laufen ohne Anmeldung und ohne Schlüssel.
+3. Für die Notebooks mit Sprachmodell einen kostenlosen Gemini-API-Schlüssel anlegen ([Abschnitt 3](#3-gemini-api-schlüssel)).
 
 ---
 
-## Inhaltsverzeichnis
+## Inhalt
 
 1. [Was liegt wo?](#1-was-liegt-wo)
 2. [Zwei Wege zum Arbeiten: VS Code oder Binder](#2-zwei-wege-zum-arbeiten-vs-code-oder-binder)
-3. [Weg A: Lokal mit VS Code (empfohlen)](#3-weg-a-lokal-mit-vs-code-empfohlen)
-4. [Weg B: Im Browser mit Binder](#4-weg-b-im-browser-mit-binder)
-5. [API-Schlüssel für OpenAI und Gemini](#5-api-schlüssel-für-openai-und-gemini)
+3. [Gemini-API-Schlüssel](#3-gemini-api-schlüssel)
+4. [Weg A: Lokal mit VS Code](#4-weg-a-lokal-mit-vs-code)
+5. [Weg B: Im Browser mit Binder](#5-weg-b-im-browser-mit-binder)
 6. [Der BVerfGE-Datensatz](#6-der-bverfge-datensatz)
 7. [Häufige Probleme](#7-häufige-probleme)
 8. [Hinweise zur Nutzung](#8-hinweise-zur-nutzung)
@@ -25,94 +29,88 @@ Programmierkenntnisse setzt der Kurs nicht voraus. Die Einheit A4 beginnt bei nu
 
 ## 1. Was liegt wo?
 
+Jede Kurseinheit hat einen eigenen Ordner. Darin liegen die Notebooks, nummeriert nach den Lektionen im Kurs, und eine README mit einer kurzen Übersicht.
+
 ```
 OPENvhb_GKIR_Coding/
-├── A4 - Vertiefung (Python-Grundlagen)/
-│   ├── A4.1_…ipynb            Datentypen, Variablen, Operatoren
-│   ├── A4.2_…ipynb            Bedingungen, Schleifen, Funktionen
-│   ├── A4.3_…ipynb            Bibliotheken und RegEx
-│   └── A4.4_…ipynb            Sprachmodelle aus Python, Tokens
-├── B3 - Recherche und Belegbarkeit (RAG, Deep Research)/
-│   ├── data/                  BVerfGE-Datensatz und fertige Vektoren (je 10 Dateien)
-│   ├── B3.9_…ipynb            Vektoren und semantische Suche
-│   └── B3.10_BVerfG_RAG.ipynb Ein einfaches RAG-System
-├── B5 - Agentische Systeme/
-│   └── B5.8_Agentic_BVerfG_RAG.ipynb   Ein einfacher Rechercheagent
-├── B7 - Vertiefung (Agentisches Programmieren,Vibe Coding)/
-│   ├── B7.10_Fristrechner.ipynb   Projekt: ein einfaches Werkzeug
-│   └── B7.11_Korrekturtool.ipynb  Projekt: ein komplexeres Programm
-├── binder/                    Einrichtung für Binder (nicht verändern)
-├── .env.example               Vorlage für Ihre API-Schlüssel
-├── pyproject.toml, uv.lock    Paketliste für die lokale Einrichtung
-└── README.md                  diese Anleitung
+├── A4 - Vertiefung (Python-Grundlagen)/                      A4.1 bis A4.4
+├── B3 - Recherche und Belegbarkeit (RAG, Deep Research)/     B3.9, B3.10 und der Datensatz (data/)
+├── B5 - Agentische Systeme/                                  B5.8
+├── B7 - Vertiefung (Agentisches Programmieren,Vibe Coding)/  B7.10, B7.11
+├── binder/                  Einrichtung für Binder (nicht verändern)
+├── .env.example             Vorlage für Ihren API-Schlüssel
+├── pyproject.toml, uv.lock  Paketliste für die lokale Einrichtung
+└── README.md                diese Anleitung
 ```
 
-Die Spalte „Voraussetzung“ zeigt, was ein Notebook außer Python braucht. Notebooks ohne Eintrag laufen sofort und ohne Internetverbindung. Über „Binder“ öffnen Sie das Notebook direkt im Browser (siehe [Abschnitt 4](#4-weg-b-im-browser-mit-binder)).
+Die Spalte „Braucht“ nennt, was ein Notebook außer Python voraussetzt. Über „Starten“ öffnen Sie es direkt im Browser ([Abschnitt 5](#5-weg-b-im-browser-mit-binder)).
 
-### A4: Python-Grundlagen
-
-| Notebook | Thema | Voraussetzung | |
+| Notebook | Worum es geht | Braucht | |
 |---|---|---|---|
-| `A4.1_Datentypen_Variablen_Operatoren.ipynb` | Datentypen, Sammlungen, Variablen und Operatoren |  | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.1_Datentypen_Variablen_Operatoren.ipynb) |
-| `A4.2_Bedingungen_Schleifen_Funktionen.ipynb` | Bedingungen, Schleifen, Listen, Funktionen und Klassen |  | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.2_Bedingungen_Schleifen_Funktionen.ipynb) |
-| `A4.3_Bibliotheken_und_RegEx.ipynb` | Bibliotheken, Web-Scraping, Tabellen; BVerfGE-Zitate mit regulären Ausdrücken finden | Internet, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Bibliotheken_und_RegEx.ipynb) |
-| `A4.4_Sprachmodelle_aus_Python.ipynb` | Sprachmodelle aus Python ansprechen, Tokenisierung von Text | Gemini- oder OpenAI-Schlüssel, Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python.ipynb) |
+| **A4: Python-Grundlagen** | | | |
+| `A4.1_Datentypen_Variablen_Operatoren` | Datentypen, Sammlungen, Variablen, Operatoren | nichts | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.1_Datentypen_Variablen_Operatoren.ipynb) |
+| `A4.2_Bedingungen_Schleifen_Funktionen` | Bedingungen, Schleifen, Listen, Funktionen, Klassen | nichts | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.2_Bedingungen_Schleifen_Funktionen.ipynb) |
+| `A4.3_Bibliotheken_und_RegEx` | Daten von einer Webseite auswerten; BVerfGE-Zitate mit regulären Ausdrücken finden | Internet | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Bibliotheken_und_RegEx.ipynb) |
+| `A4.4_Sprachmodelle_aus_Python` | Ein Sprachmodell aus Python ansprechen; Text in Tokens zerlegen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python.ipynb) |
+| **B3: Recherche und Belegbarkeit** | | | |
+| `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich` | Texte als Vektoren, semantische Suche in 30 BGB-Normen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb) |
+| `B3.10_BVerfG_RAG` | Ein einfaches RAG-System über rund 153.000 Absätze aus BVerfG-Entscheidungen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
+| **B5: Agentische Systeme** | | | |
+| `B5.8_Agentic_BVerfG_RAG` | Ein Agent recherchiert im BVerfGE-Datensatz und formuliert seine Suche selbst um | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B5%20-%20Agentische%20Systeme%2FB5.8_Agentic_BVerfG_RAG.ipynb) |
+| **B7: Agentisches Programmieren** | | | |
+| `B7.10_Fristrechner` | Ein Coding-Agent baut einen Fristrechner für das Verwaltungsrecht | Coding-Agent | nur lokal |
+| `B7.11_Korrekturtool` | Ein Coding-Agent baut ein Korrekturtool für Word-Dokumente | Coding-Agent, Gemini-Schlüssel oder Ollama | nur lokal |
 
-### B3: Recherche und Belegbarkeit (RAG)
-
-| Notebook | Thema | Voraussetzung | |
-|---|---|---|---|
-| `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb` | Kosinus-Ähnlichkeit und semantische Suche mit `gemini-embedding-2` | Gemini-Schlüssel (kostenlos, siehe [Abschnitt 5](#gemini-api-schlüssel-in-google-ai-studio-erstellen-kostenloser-einstieg)) | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb) |
-| `B3.10_BVerfG_RAG.ipynb` | Ein einfaches RAG-System mit BVerfG-Entscheidungen | Gemini-Schlüssel, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
-
-### B5: Agentische Systeme
-
-| Notebook | Thema | Voraussetzung | |
-|---|---|---|---|
-| `B5.8_Agentic_BVerfG_RAG.ipynb` | Ein Agent recherchiert im BVerfGE-Datensatz | OpenAI-Schlüssel, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B5%20-%20Agentische%20Systeme%2FB5.8_Agentic_BVerfG_RAG.ipynb) |
-
-### B7: Agentisches Programmieren und Vibe Coding
-
-| Notebook | Thema | Voraussetzung |
-|---|---|---|
-| `B7.10_Fristrechner.ipynb` | Ein Coding-Agent baut einen Fristrechner für das Verwaltungsrecht | Coding-Agent |
-| `B7.11_Korrekturtool.ipynb` | Ein Coding-Agent baut ein Korrekturtool für Word-Dokumente | Coding-Agent, OpenAI-Schlüssel oder Ollama |
-
-Für diese Einheit ist der lokale Weg über VS Code vorgesehen, weil Sie dort mit einem Coding-Agenten direkt in Ihren Dateien arbeiten. Deshalb gibt es hier keine Binder-Links.
+Für B7 brauchen Sie einen kostenpflichtigen Coding-Agenten wie Claude Code oder OpenAI Codex, der in Ihrem Kursordner arbeitet; in Binder geht das nicht. Für das Bestehen des Kurses ist B7 nicht erforderlich.
 
 ---
 
 ## 2. Zwei Wege zum Arbeiten: VS Code oder Binder
 
-| | **Weg A: VS Code (empfohlen)** | **Weg B: Binder** |
+| | **Weg A: VS Code** (empfohlen) | **Weg B: Binder** |
 |---|---|---|
-| Einrichtung | einmalig, ca. 15 bis 30 Minuten | keine, ein Klick genügt |
+| Einrichtung | einmalig, etwa 15 bis 30 Minuten | keine, ein Klick genügt |
 | Wo läuft der Code? | auf Ihrem Rechner | auf einem öffentlichen Server, bedient im Browser |
-| Ihre Änderungen | bleiben gespeichert | gehen mit dem Ende der Sitzung verloren, wenn Sie sie nicht herunterladen |
+| Ihre Änderungen | bleiben gespeichert | gehen am Ende der Sitzung verloren, wenn Sie sie nicht herunterladen |
 | API-Schlüssel | einmal in einer Datei hinterlegt | in jeder Sitzung neu eingeben |
 | Coding-Agenten (B7) | ja | nein |
-| Geeignet für | die gesamte Kursarbeit | schnelles Ausprobieren, Rechner ohne Installationsrechte |
 
-Wir empfehlen Weg A. Wer sich die Einrichtung zunächst sparen möchte, beginnt mit Binder und wechselt später.
+Wer sich die Einrichtung zunächst sparen möchte, beginnt mit Binder und wechselt später zu VS Code.
 
 ---
 
-## 3. Weg A: Lokal mit VS Code (empfohlen)
+## 3. Gemini-API-Schlüssel
 
-Sie richten drei Programme ein: **VS Code** als Arbeitsumgebung, **Git** zum Herunterladen und Aktualisieren des Repositorys und **uv**, das Python und alle benötigten Pakete installiert. Eine bereits vorhandene Python-Installation brauchen Sie nicht; uv lädt die passende Version selbst.
+Die Notebooks A4.4, B3.9, B3.10 und B5.8 schicken Anfragen an Sprachmodelle von Google (Gemini). Dafür brauchen Sie einen **API-Schlüssel**: eine lange Zeichenfolge, mit der sich Ihr Programm bei Google ausweist. Für den Kurs genügt das kostenlose Kontingent; Sie brauchen nur ein Google-Konto und keine Zahlungsart.
+
+### Schlüssel anlegen
+
+1. Öffnen Sie <https://aistudio.google.com/apikey> und melden Sie sich mit Ihrem Google-Konto an. Beim ersten Aufruf bestätigen Sie die Nutzungsbedingungen.
+2. Neue Konten erhalten automatisch ein Projekt und oft schon einen ersten Schlüssel. Sonst klicken Sie auf **„Create API key“** und wählen ein Projekt aus oder legen eines an.
+   Wer Google Cloud schon nutzt, importiert zuerst ein Projekt über **„Projects“ → „Import projects“** und erstellt den Schlüssel dann auf der Seite **„API Keys“**.
+3. Kopieren Sie den Schlüssel. Wo Sie ihn eintragen, hängt vom Arbeitsweg ab: in VS Code in die Datei `.env` ([Abschnitt 4, Schritt 4](#schritt-4-api-schlüssel-hinterlegen)), in Binder in das Eingabefeld, das das Notebook anzeigt ([Abschnitt 5](#5-weg-b-im-browser-mit-binder)).
+4. Empfohlen: Steht beim Schlüssel „Unrestricted“, beschränken Sie ihn auf die Gemini API. Fahren Sie mit der Maus über den Schlüssel, klicken Sie auf **„Add restrictions“**, wählen Sie **„Restrict to Gemini API only“** und bestätigen Sie mit **„Restrict key“**.
+
+### Was Sie wissen sollten
+
+- **Sicherheit.** Wer Ihren Schlüssel kennt, kann in Ihrem Namen Anfragen stellen. Geben Sie ihn nicht weiter und schreiben Sie ihn nie als Text in ein Notebook. Ist er doch einmal öffentlich geworden, löschen Sie ihn in AI Studio und legen einen neuen an.
+- **Datenschutz.** Alles, was Sie an die API schicken, wird bei Google verarbeitet. Im kostenlosen Kontingent darf Google Eingaben und Antworten nach seinen Nutzungsbedingungen auch zur Verbesserung seiner Produkte verwenden, auch durch menschliche Prüfer; für Nutzer im EWR, in der Schweiz und im Vereinigten Königreich sehen die Bedingungen Abweichungen vor. Schicken Sie deshalb nur öffentliche Texte an die API, nie Mandantendaten.
+- **Grenzen.** Die Zahl der Anfragen pro Minute und pro Tag ist begrenzt. Die Grenzen gelten je Projekt und werden um Mitternacht pazifischer Zeit zurückgesetzt; Ihre aktuellen Werte sehen Sie unter <https://aistudio.google.com/rate-limit>. Erscheint `429 RESOURCE_EXHAUSTED`, warten Sie kurz und führen die Zelle erneut aus.
+- **Kosten.** Für das kostenlose Kontingent brauchen Sie keine Zahlungsart. Welche Modelle kostenlos nutzbar sind, steht auf der [Preisseite](https://aistudio.google.com/docs/pricing).
+
+> **Stand: 12/2026:** Die Notebooks verwenden `gemini-embedding-2` für Vektoren sowie `gemini-3.5-flash-lite` und `gemini-3.6-flash` für Antworten. Das Embedding-Modell und `gemini-3.6-flash` gehören zum kostenlosen Kontingent; den aktuellen Stand zeigt die Preisseite.
+
+---
+
+## 4. Weg A: Lokal mit VS Code
+
+Sie richten drei Programme ein: **VS Code** als Arbeitsumgebung, **Git** zum Herunterladen und Aktualisieren des Repositorys und **uv**, das Python und alle benötigten Pakete installiert. Eine eigene Python-Installation brauchen Sie nicht.
 
 ### Schritt 1: Programme installieren
 
-**VS Code** laden Sie unter <https://code.visualstudio.com> herunter und installieren es wie jedes andere Programm.
-
-Öffnen Sie danach in VS Code links die Erweiterungen (Symbol mit vier Quadraten oder `Strg + Umschalt + X`, auf dem Mac `Cmd + Umschalt + X`) und installieren Sie die beiden Erweiterungen von Microsoft:
-
-- **Python**
-- **Jupyter**
-
-**Git** ist auf dem Mac meist schon vorhanden. Prüfen Sie es im Terminal mit `git --version`; fehlt Git, bietet macOS die Installation an. Unter Windows laden Sie Git unter <https://git-scm.com/downloads> und übernehmen bei der Installation die Voreinstellungen.
-
-**uv** installieren Sie über das Terminal. In VS Code öffnen Sie es über das Menü *Terminal → Neues Terminal*.
+- **VS Code:** <https://code.visualstudio.com> herunterladen und installieren. Danach in VS Code links die Erweiterungen öffnen (`Strg + Umschalt + X`, Mac: `Cmd + Umschalt + X`) und die Erweiterungen **Python** und **Jupyter** von Microsoft installieren.
+- **Git:** Auf dem Mac meist schon vorhanden; prüfen Sie es im Terminal mit `git --version`. Unter Windows laden Sie Git unter <https://git-scm.com/downloads> und übernehmen die Voreinstellungen.
+- **uv:** im Terminal installieren. In VS Code öffnen Sie es über *Terminal → Neues Terminal*.
 
 macOS und Linux:
 
@@ -126,19 +124,17 @@ Windows (PowerShell):
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Schließen Sie das Terminal danach und öffnen Sie ein neues, damit der Befehl `uv` bekannt ist. Mit `uv --version` prüfen Sie, ob die Installation geklappt hat.
+Schließen Sie das Terminal danach und öffnen Sie ein neues. `uv --version` zeigt, ob die Installation geklappt hat.
 
-### Schritt 2: Repository klonen
+### Schritt 2: Repository herunterladen
 
-„Klonen“ bedeutet, eine vollständige Kopie des Repositorys auf Ihren Rechner zu holen. Wechseln Sie im Terminal in den Ordner, in dem der Kursordner liegen soll (zum Beispiel mit `cd Documents`), und führen Sie aus:
+Wechseln Sie im Terminal in den Ordner, in dem der Kursordner liegen soll (zum Beispiel mit `cd Documents`), und führen Sie aus:
 
 ```bash
 git clone https://github.com/timleibold/OPENvhb_GKIR_Coding.git
 ```
 
-Öffnen Sie dann den neuen Ordner in VS Code: *Datei → Ordner öffnen…* und `OPENvhb_GKIR_Coding` auswählen. Fragt VS Code, ob Sie den Autoren des Ordners vertrauen, bestätigen Sie mit „Ja“. Andernfalls lädt VS Code später Ihre API-Schlüssel nicht.
-
-> **Ohne Terminal:** In VS Code öffnen Sie die Befehlspalette (`Strg + Umschalt + P`, Mac: `Cmd + Umschalt + P`), geben „Git: Clone“ ein und fügen die Adresse oben ein. Als Notlösung ohne Git laden Sie auf GitHub über *Code → Download ZIP* ein ZIP-Archiv herunter. Spätere Aktualisierungen können Sie dann aber nicht mit einem Befehl übernehmen.
+Öffnen Sie dann in VS Code *Datei → Ordner öffnen…* und wählen Sie `OPENvhb_GKIR_Coding`. Fragt VS Code, ob Sie den Autoren vertrauen, antworten Sie mit „Ja“; sonst liest VS Code später Ihren Schlüssel nicht.
 
 ### Schritt 3: Python-Umgebung einrichten
 
@@ -148,35 +144,23 @@ Im Terminal von VS Code, das jetzt im Kursordner steht:
 uv sync
 ```
 
-uv lädt die passende Python-Version, legt im Kursordner einen Unterordner `.venv` an und installiert dort alle Pakete. `.venv` ist eine „virtuelle Umgebung“, also eine abgeschlossene Python-Installation nur für diesen Kurs; Ihre übrige Rechnerkonfiguration bleibt unberührt. Beim ersten Mal dauert das einige Minuten.
+uv legt im Kursordner den Unterordner `.venv` an, eine eigene Python-Installation nur für diesen Kurs, und installiert dort alle Pakete. Beim ersten Mal dauert das einige Minuten.
 
 ### Schritt 4: API-Schlüssel hinterlegen
 
-Dieser Schritt ist nur für die Notebooks nötig, die in den Tabellen oben einen Schlüssel verlangen. Wie Sie einen Schlüssel bekommen, steht in [Abschnitt 5](#5-api-schlüssel-für-openai-und-gemini).
-
-1. Kopieren Sie die Datei `.env.example` und nennen Sie die Kopie `.env` (mit Punkt am Anfang, ohne Endung).
-2. Tragen Sie Ihre Schlüssel hinter dem Gleichheitszeichen ein, ohne Anführungszeichen und Leerzeichen:
-
-   ```
-   OPENAI_API_KEY=sk-...
-   GEMINI_API_KEY=...
-   ```
-
+1. Kopieren Sie die Datei `.env.example` und nennen Sie die Kopie `.env` (mit Punkt am Anfang, ohne Endung). Am einfachsten geht das in VS Code: Rechtsklick auf `.env.example` → *Kopieren*, Rechtsklick in den Ordner → *Einfügen*, dann umbenennen.
+2. Tragen Sie Ihren Schlüssel hinter dem Gleichheitszeichen ein, ohne Anführungszeichen und Leerzeichen: `GEMINI_API_KEY=...`
 3. Speichern Sie die Datei.
 
-VS Code liest die Datei `.env` beim Start eines Notebooks ein. Git ignoriert sie, Ihre Schlüssel landen also nicht versehentlich auf GitHub.
+Git ignoriert die Datei `.env`; Ihr Schlüssel landet also nicht auf GitHub.
 
-> Unter macOS blendet der Finder Dateien mit einem Punkt am Anfang aus. Legen Sie die Datei deshalb am einfachsten direkt in VS Code an: Rechtsklick auf `.env.example` → *Kopieren*, Rechtsklick in den Ordner → *Einfügen*, dann die Kopie umbenennen.
+### Schritt 5: Notebook öffnen und Kernel wählen
 
-### Schritt 5: Notebook öffnen und den Kernel wählen
+Öffnen Sie links im Explorer ein Notebook, etwa `A4 - Vertiefung (Python-Grundlagen)/A4.1_Datentypen_Variablen_Operatoren.ipynb`. Klicken Sie oben rechts auf **„Kernel auswählen“** (*Select Kernel*), dann auf *Python-Umgebungen* und auf den Eintrag mit **`.venv`**. Der Kernel ist das Python-Programm, das Ihre Zellen ausführt.
 
-Öffnen Sie links im Explorer ein Notebook, etwa `A4 - Vertiefung (Python-Grundlagen)/A4.1_Datentypen_Variablen_Operatoren.ipynb`.
+Eine Zelle führen Sie mit dem Dreieck links neben ihr oder mit `Umschalt + Enter` aus.
 
-Oben rechts steht **„Kernel auswählen“** (englisch *Select Kernel*). Der Kernel ist das Python-Programm, das Ihre Zellen ausführt. Klicken Sie darauf, wählen Sie *Python-Umgebungen* und dann den Eintrag mit **`.venv`**. VS Code merkt sich die Wahl für jedes Notebook.
-
-Jetzt führen Sie eine Zelle mit dem Dreieck links neben der Zelle oder mit `Umschalt + Enter` aus.
-
-### Aktualisierungen übernehmen
+### Aktualisierungen holen
 
 Wir ergänzen und korrigieren das Repository während des Kurses. Neue Inhalte holen Sie im Terminal mit:
 
@@ -184,151 +168,92 @@ Wir ergänzen und korrigieren das Repository während des Kurses. Neue Inhalte h
 git pull
 ```
 
-Haben Sie ein Notebook verändert, das wir ebenfalls geändert haben, meldet Git einen Konflikt. Das vermeiden Sie, indem Sie für eigene Experimente eine Kopie anlegen (Rechtsklick auf das Notebook → *Kopieren* → *Einfügen*, zum Beispiel als `A4.1_meine_Version.ipynb`). Kommt es trotzdem zum Konflikt, verwerfen Sie Ihre Änderungen an der Originaldatei und führen `git pull` erneut aus:
+Danach einmal `uv sync`, falls sich die Paketliste geändert hat. Damit es keine Konflikte gibt, experimentieren Sie am besten in einer Kopie eines Notebooks (Rechtsklick → *Kopieren* → *Einfügen*, etwa als `A4.1_meine_Version.ipynb`). Meldet Git trotzdem einen Konflikt, verwerfen Sie Ihre Änderungen an der Originaldatei und führen `git pull` erneut aus:
 
 ```bash
 git checkout -- "<Pfad zur Datei>"
 ```
 
-Ändert sich die Paketliste, holen Sie die neuen Pakete nach dem `git pull` mit einem weiteren `uv sync`.
-
-### Alternative ohne uv
-
-Wer bereits mit Python 3.12 oder neuer und `pip` arbeitet, kann die Umgebung auch so anlegen:
-
-```bash
-python -m venv .venv
-```
-
-```bash
-source .venv/bin/activate
-```
-
-Unter Windows lautet der zweite Befehl `.venv\Scripts\activate`. Danach:
-
-```bash
-pip install -r binder/requirements.txt
-```
-
 ---
 
-## 4. Weg B: Im Browser mit Binder
+## 5. Weg B: Im Browser mit Binder
 
 [Binder](https://mybinder.org) startet das Repository auf einem öffentlichen Server und öffnet es in **JupyterLab** im Browser. Sie installieren nichts und brauchen kein Konto.
 
-### Starten
+- **Ganzes Repository starten:** [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?urlpath=lab)
+- **Einzelnes Notebook starten:** über „Starten“ in der Tabelle in [Abschnitt 1](#1-was-liegt-wo).
 
-- **Ganzes Repository:** [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?urlpath=lab)
-- **Einzelnes Notebook:** über den Link „Binder“ in den Tabellen in [Abschnitt 1](#1-was-liegt-wo).
+Der Start dauert meist ein bis zwei Minuten, nach einer Änderung am Repository auch zehn Minuten oder länger. In JupyterLab öffnet ein Doppelklick im Dateibaum links ein Notebook; `Umschalt + Enter` führt eine Zelle aus.
 
-Der Start dauert meist ein bis zwei Minuten. Wurde das Repository kurz zuvor geändert, baut Binder die Umgebung neu auf; das kann zehn Minuten oder länger dauern. Lassen Sie den Tab dann geöffnet.
+**Den Schlüssel geben Sie in Binder in jeder Sitzung neu ein.** Die Notebooks fragen ihn selbst ab und zeigen dafür ein Eingabefeld; die Eingabe bleibt verdeckt und wird nicht gespeichert. Legen Sie in Binder keine `.env`-Datei an, denn der Server gehört nicht Ihnen.
 
-In JupyterLab sehen Sie links den Dateibaum. Ein Doppelklick öffnet ein Notebook, `Umschalt + Enter` führt eine Zelle aus.
+Was Sie sonst wissen müssen:
 
-### Was Sie bei Binder wissen müssen
-
-- **Nichts wird dauerhaft gespeichert.** Die Sitzung endet, wenn Sie den Tab schließen oder einige Minuten nichts tun, und spätestens nach einigen Stunden. Danach sind alle Änderungen verloren. Wollen Sie Ihre Arbeit behalten, laden Sie das Notebook vorher herunter: Rechtsklick auf die Datei im Dateibaum → *Download*.
-- **Eigene Notebooks wieder hochladen:** Über den Pfeil nach oben über dem Dateibaum laden Sie eine gespeicherte Datei in eine neue Sitzung.
-- **Begrenzte Rechenleistung.** Binder ist ein kostenloses Angebot mit wenig Arbeitsspeicher. Bei hoher Auslastung kann der Start fehlschlagen; versuchen Sie es dann einige Minuten später erneut.
-- **Keine Coding-Agenten.** Für B7 benötigen Sie Weg A.
-
-### API-Schlüssel in Binder eingeben
-
-Eine `.env`-Datei sollten Sie in Binder nicht anlegen, denn der Server gehört nicht Ihnen. Geben Sie den Schlüssel stattdessen zu Beginn jeder Sitzung verdeckt ein. Fügen Sie dazu ganz oben im Notebook eine neue Code-Zelle ein und führen Sie sie als erste aus:
-
-```python
-import os
-from getpass import getpass
-
-os.environ["OPENAI_API_KEY"] = getpass("OpenAI-API-Schlüssel: ")
-os.environ["GEMINI_API_KEY"] = getpass("Gemini-API-Schlüssel: ")
-```
-
-Brauchen Sie nur einen der beiden Schlüssel, lassen Sie die andere Zeile weg. Die Eingabe wird weder angezeigt noch im Notebook gespeichert. **Schreiben Sie den Schlüssel nie als Text in eine Zelle**, schon gar nicht in ein Notebook, das Sie herunterladen und weitergeben. Das Notebook `B5.8_Agentic_BVerfG_RAG.ipynb` fragt den Schlüssel bereits selbst ab.
-
----
-
-## 5. API-Schlüssel für OpenAI und Gemini
-
-Einige Notebooks schicken Anfragen an die Sprachmodelle von OpenAI oder Google (Gemini). Dafür brauchen Sie einen eigenen **API-Schlüssel**: eine lange Zeichenfolge, mit der sich Ihr Programm beim Anbieter ausweist. Der Schlüssel ist an Ihr Konto gebunden. Wer ihn kennt, kann auf Ihre Kosten Anfragen stellen.
-
-| Anbieter | Schlüssel erstellen | Name in `.env` |
-|---|---|---|
-| OpenAI | <https://platform.openai.com/api-keys> | `OPENAI_API_KEY` |
-| Google Gemini | <https://aistudio.google.com/apikey> | `GEMINI_API_KEY` |
-
-### Gemini-API-Schlüssel in Google AI Studio erstellen (kostenloser Einstieg)
-
-Für den Einstieg empfehlen wir Google: Die Gemini API hat ein kostenloses Kontingent, das für die Kursnotebooks (etwa B3.9) in der Regel ausreicht. Sie brauchen dafür nur ein Google-Konto, keine Zahlungsart.
-
-1. Öffnen Sie <https://aistudio.google.com/apikey> und melden Sie sich mit Ihrem Google-Konto an. Beim ersten Aufruf bestätigen Sie die Nutzungsbedingungen.
-2. Neue Konten erhalten automatisch ein Standardprojekt und oft schon einen ersten Schlüssel. Sonst klicken Sie auf **„Create API key“** und wählen im Dialog ein Projekt aus oder legen eines an. Jeder Schlüssel gehört zu einem Google-Cloud-Projekt.
-   *Sie nutzen Google Cloud bereits?* Dann legt AI Studio kein Projekt automatisch an. Importieren Sie ein bestehendes Projekt über **„Projects“ → „Import projects“** und erstellen Sie den Schlüssel danach auf der Seite **„API Keys“**.
-3. Kopieren Sie den Schlüssel und tragen Sie ihn lokal in Ihre Datei `.env` ein (siehe [Schritt 4](#schritt-4-api-schlüssel-hinterlegen)): `GEMINI_API_KEY=...`. In Binder geben Sie ihn zu Beginn jeder Sitzung verdeckt ein (siehe [Abschnitt 4](#api-schlüssel-in-binder-eingeben)); das Notebook B3.9 fragt ihn selbst ab.
-4. Empfohlen: Ist der Schlüssel als „Unrestricted“ markiert, beschränken Sie ihn auf die Gemini API. Fahren Sie dazu mit der Maus über den Schlüssel, klicken Sie auf **„Add restrictions“**, wählen Sie **„Restrict to Gemini API only“** und bestätigen Sie mit **„Restrict key“**.
-
-Die Python-Bibliothek `google-genai` liest den Schlüssel aus `GEMINI_API_KEY` oder `GOOGLE_API_KEY`. Sind beide gesetzt, hat `GOOGLE_API_KEY` Vorrang. Setzen Sie am besten nur eine der beiden Variablen.
-
-**Was das kostenlose Kontingent bedeutet:**
-
-- Die Zahl der Anfragen pro Minute und pro Tag ist begrenzt. Die Grenzen gelten je Projekt, nicht je Schlüssel, und das Tageskontingent wird um Mitternacht pazifischer Zeit zurückgesetzt. Die aktuellen Werte für Ihr Projekt sehen Sie unter <https://aistudio.google.com/rate-limit>. Erscheint eine Meldung wie `429 RESOURCE_EXHAUSTED`, warten Sie kurz und führen Sie die Zelle erneut aus.
-- Im kostenlosen Kontingent darf Google Ihre Eingaben und die Antworten nach den Nutzungsbedingungen zur Verbesserung seiner Produkte verwenden, auch durch menschliche Prüfer. Für Nutzerinnen und Nutzer im EWR, in der Schweiz und im Vereinigten Königreich sehen die Bedingungen Abweichungen vor. Schicken Sie unabhängig davon **nur öffentliche Texte** (etwa Gesetzeswortlaute) an die API, keine Mandantendaten. Für vertrauliche Daten wäre ein kostenpflichtiges Projekt mit hinterlegter Abrechnung nötig.
-- Welche Modelle kostenlos nutzbar sind, steht auf der Preisseite: <https://aistudio.google.com/docs/pricing>. Das Embedding-Modell `gemini-embedding-2` aus B3.9 und B3.10 gehört dazu (Stand 12/2026).
-
-Weitere Informationen: [Dokumentation zu Google AI Studio und der Gemini API](https://aistudio.google.com/docs), insbesondere [„API keys“](https://aistudio.google.com/docs/api-key) und [„Rate limits“](https://aistudio.google.com/docs/rate-limits).
-
-**Kosten.** Die Nutzung über die API wird nach Verbrauch abgerechnet, getrennt von einem ChatGPT- oder Gemini-Abonnement. Die Anfragen in den Kursnotebooks sind klein. Aktuelle Preise und etwaige kostenlose Kontingente finden Sie auf den Seiten der Anbieter. Setzen Sie im Konto ein Ausgabenlimit, dann kann ein Programmierfehler keine hohe Rechnung verursachen.
-
-**Sicherheit.** Geben Sie den Schlüssel nicht weiter, laden Sie ihn nirgends hoch und schreiben Sie ihn nicht in Notebooks. Ist ein Schlüssel doch einmal öffentlich geworden, löschen Sie ihn sofort im Konto des Anbieters und erstellen einen neuen.
-
-**Datenschutz.** Alles, was Sie an die API schicken, verlässt Ihren Rechner und wird beim Anbieter verarbeitet. Verwenden Sie in den Übungen keine Mandantendaten und keine anderen vertraulichen Informationen.
-
-**Ohne Schlüssel** laufen alle Notebooks aus A4 außer `A4.4_Sprachmodelle_aus_Python.ipynb`. Sie können den Kurs also beginnen, bevor Sie sich um einen Schlüssel kümmern.
+- **Nichts bleibt gespeichert.** Die Sitzung endet, wenn Sie den Tab schließen oder eine Weile nichts tun. Wollen Sie Ihre Arbeit behalten, laden Sie das Notebook vorher herunter: Rechtsklick auf die Datei → *Download*. Über den Pfeil nach oben über dem Dateibaum laden Sie es in einer neuen Sitzung wieder hoch.
+- **Wenig Rechenleistung.** Binder ist kostenlos und hat wenig Arbeitsspeicher. Schlägt der Start fehl, versuchen Sie es einige Minuten später erneut.
 
 ---
 
 ## 6. Der BVerfGE-Datensatz
 
-Im Ordner `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/` liegt ein vorbereiteter Datensatz mit Absätzen aus Entscheidungen des Bundesverfassungsgerichts aus der amtlichen Sammlung (BVerfGE). Er ist auf zehn Dateien `bverfge_cases_part_1.pkl` bis `bverfge_cases_part_10.pkl` verteilt, zusammen rund 360 MB. Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden.
+Im Ordner `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/` liegen Absätze aus Entscheidungen des Bundesverfassungsgerichts. A4.3, B3.10 und B5.8 verwenden diesen Datensatz.
 
-Die Spalte `Text-Embeddings` enthält für B3.10 den fertigen Vektor jedes Absatzes, erzeugt mit `gemini-embedding-2` und 768 Dimensionen.
+### Herkunft
 
-Mehrere Einheiten verwenden diesen Datensatz: das RegEx-Notebook in A4, der RAG-Teil in B3 und der Rechercheagent in B5. Die Notebooks greifen über relative Pfade auf den Ordner zu. **Verschieben oder benennen Sie die Kursordner deshalb nicht um**, sonst finden die Notebooks die Daten nicht mehr.
+Die Texte stammen aus der Sammlung **Das Fallrecht (DFR)**, herausgegeben von Prof. Dr. Axel Tschentscher und bereitgestellt auf einem Server der Universität Bern: <https://www.servat.unibe.ch/dfr/>. DFR übernimmt neuere Entscheidungen aus der Veröffentlichung des Gerichts; ältere Texte wurden dort von Hand erfasst und geprüft. Eine Gewähr für die Übereinstimmung mit dem amtlichen Text übernimmt DFR nicht. Für Zitate maßgeblich bleibt deshalb die amtliche Sammlung.
 
-Die Dateien sind im Pickle-Format von `pandas` gespeichert. Öffnen Sie Pickle-Dateien grundsätzlich nur aus Quellen, denen Sie vertrauen: Eine manipulierte Datei kann beim Laden Code ausführen.
+Zitiervorschlag: Das Fallrecht (DFR), hrsg. v. A. Tschentscher, https://www.servat.unibe.ch/dfr/.
+
+### Umfang und Aufbau
+
+| | |
+|---|---|
+| Entscheidungen | 1.823 aus den Bänden 1 bis 199 der amtlichen Sammlung (BVerfGE) |
+| Zeitraum | 27.09.1951 bis 13.03.2025 |
+| Absätze | 153.309, je Absatz eine Zeile |
+| Dateien | `bverfge_cases_part_1.pkl` bis `bverfge_cases_part_10.pkl`, zusammen rund 360 MB |
+
+Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden. Die wichtigsten Spalten:
+
+| Spalte | Inhalt | Beispiel |
+|---|---|---|
+| `Titel` | Kurzname der Entscheidung | Feuerwehrabgabe |
+| `Datum` | Datum der Entscheidung | 20.05.1959 |
+| `Aktenzeichen` | Aktenzeichen | 1 BvL 1, 7/58 |
+| `Fundstelle_Seite` | Fundstelle mit der Seite des Absatzes | BVerfGE 120, 274 (325) |
+| `Randnummer` | Randnummer des Absatzes | 238 |
+| `Text` | Text des Absatzes | |
+| `Url` | Seite der Entscheidung bei DFR | |
+| `Text-Embeddings` | fertiger Vektor des Absatzes für B3.10, erzeugt mit `gemini-embedding-2` (768 Dimensionen) | |
+
+### Rechtliches
+
+Gerichtsentscheidungen und amtlich verfasste Leitsätze genießen als amtliche Werke keinen urheberrechtlichen Schutz (§ 5 Abs. 1 UrhG). Rechte können aber an der Aufbereitung und an der Sammlung als Datenbank bestehen (§§ 87a ff. UrhG); DFR beansprucht solche Rechte für seine Editionsarbeit und begrüßt die unentgeltliche Nutzung für Wissenschaft und Bildung. Verwenden Sie den Datensatz deshalb nur für den Kurs und für eigene nicht kommerzielle Lehr- und Forschungszwecke, und veröffentlichen Sie ihn nicht an anderer Stelle.
+
+### Bitte beachten
+
+- **Ordner nicht verschieben oder umbenennen.** Die Notebooks finden die Daten über relative Pfade.
+- **Pickle-Dateien nur aus vertrauenswürdigen Quellen öffnen.** Eine manipulierte Datei kann beim Laden Code ausführen.
 
 ---
 
 ## 7. Häufige Probleme
 
-**`ModuleNotFoundError: No module named '...'`**
-Das Notebook läuft im falschen Kernel. Klicken Sie oben rechts auf den Kernelnamen und wählen Sie die Umgebung `.venv` (siehe [Schritt 5](#schritt-5-notebook-öffnen-und-den-kernel-wählen)). Fehlt `.venv` in der Auswahl, führen Sie im Terminal `uv sync` aus und laden das VS Code-Fenster neu (Befehlspalette → „Developer: Reload Window“).
-
-**Meldung, dass der API-Schlüssel fehlt oder ungültig ist** (etwa `AuthenticationError`)
-Prüfen Sie, ob die Datei wirklich `.env` heißt und im obersten Kursordner liegt, nicht in einem Unterordner. Nach jeder Änderung an `.env` starten Sie den Kernel neu: Schaltfläche *Neu starten* (englisch *Restart*) in der Leiste über dem Notebook. In Binder führen Sie die Zelle mit `getpass` erneut aus.
-
-**`RateLimitError`, `insufficient_quota` oder ein Hinweis auf die Abrechnung**
-Ihr Konto beim Anbieter hat kein Guthaben, keine hinterlegte Zahlungsart oder hat ein Limit erreicht. Das klären Sie in den Kontoeinstellungen des Anbieters.
-
-**Meldung, dass ein Modell nicht existiert oder nicht verfügbar ist**
-Die Anbieter benennen ihre Modelle regelmäßig um und schalten ältere ab. Ersetzen Sie den Modellnamen in der Zelle (Parameter `model=`) durch ein aktuelles Modell aus der Dokumentation des Anbieters. Wir aktualisieren die Notebooks laufend; oft behebt schon ein `git pull` das Problem.
-
-**`FileNotFoundError` beim Laden des Datensatzes**
-Ein Kursordner wurde verschoben oder umbenannt. Stellen Sie die ursprüngliche Ordnerstruktur wieder her.
-
-**`uv` wird nicht gefunden**
-Schließen Sie das Terminal nach der Installation und öffnen Sie ein neues. Hilft das nicht, starten Sie VS Code neu.
-
-**Eine Zelle wartet scheinbar endlos**
-Das Notebook `07_Funktionen.ipynb` fragt an einer Stelle mit `input()` nach Ihrem Namen. In VS Code erscheint das Eingabefeld oben in der Mitte des Fensters, in JupyterLab direkt unter der Zelle. Hängt eine Zelle aus einem anderen Grund, unterbrechen Sie sie mit der Stopp-Schaltfläche.
-
-**Binder startet nicht**
-Laden Sie die Seite nach einigen Minuten neu. Ist der kostenlose Dienst stark ausgelastet, hilft nur Warten oder der Wechsel zu Weg A.
+| Meldung oder Problem | Ursache und Lösung |
+|---|---|
+| `ModuleNotFoundError: No module named '...'` | Das Notebook läuft im falschen Kernel. Oben rechts den Kernel `.venv` wählen ([Schritt 5](#schritt-5-notebook-öffnen-und-kernel-wählen)). Fehlt `.venv`, im Terminal `uv sync` ausführen und VS Code neu laden (Befehlspalette → „Developer: Reload Window“). |
+| Der Schlüssel fehlt oder ist ungültig (`API key not valid`, `PERMISSION_DENIED`) | Heißt die Datei wirklich `.env` und liegt sie im obersten Kursordner? Nach jeder Änderung an `.env` den Kernel neu starten (Schaltfläche *Neu starten* über dem Notebook). In Binder die Zelle mit der Schlüsselabfrage erneut ausführen und den Schlüssel neu eingeben. |
+| `429 RESOURCE_EXHAUSTED` | Das kostenlose Kontingent ist für den Moment aufgebraucht. Kurz warten und die Zelle erneut ausführen; ist das Tageskontingent erschöpft, am nächsten Tag weitermachen. |
+| Ein Modell existiert nicht oder ist nicht verfügbar (`404 NOT_FOUND`) | Google benennt Modelle regelmäßig um und schaltet ältere ab. Oft hilft schon `git pull`; sonst den Namen bei `model=` durch ein aktuelles Modell von der [Modellseite](https://aistudio.google.com/docs/models) ersetzen. |
+| `FileNotFoundError` beim Laden des Datensatzes | Ein Kursordner wurde verschoben oder umbenannt. Die ursprüngliche Ordnerstruktur wiederherstellen. |
+| `uv` wird nicht gefunden | Das Terminal nach der Installation schließen und ein neues öffnen; hilft das nicht, VS Code neu starten. |
+| Eine Zelle wartet scheinbar endlos | Das Notebook wartet auf eine Eingabe, etwa in A4.2 auf Ihren Namen oder auf den API-Schlüssel. Das Eingabefeld erscheint in VS Code oben in der Mitte des Fensters, in JupyterLab unter der Zelle. Hängt eine Zelle aus anderem Grund, mit der Stopp-Schaltfläche unterbrechen. |
+| Binder startet nicht | Nach einigen Minuten neu laden. Ist der kostenlose Dienst ausgelastet, hilft nur Warten oder Weg A. |
 
 ---
 
 ## 8. Hinweise zur Nutzung
 
-Der Code dient der Lehre. Er ist bewusst einfach gehalten, damit er nachvollziehbar bleibt, und nicht für den Einsatz in der Praxis gedacht. Antworten von Sprachmodellen können falsch sein, auch wenn sie überzeugend klingen. Prüfen Sie jede rechtliche Aussage an der Primärquelle.
+Der Code dient der Lehre. Er ist bewusst einfach gehalten, damit er nachvollziehbar bleibt, und nicht für den Einsatz in der Praxis gedacht. Antworten von Sprachmodellen können falsch sein, auch wenn sie überzeugend klingen; das gilt auch für die Fundstellen, die sie nennen. Prüfen Sie jede rechtliche Aussage an der Primärquelle.
 
-Modellnamen, Preise und Funktionen der Anbieter ändern sich schnell. Die Notebooks geben den Stand ihrer letzten Bearbeitung wieder.
+Modellnamen, kostenlose Kontingente und Funktionen ändern sich schnell. Die Notebooks geben den Stand ihrer letzten Bearbeitung wieder.
