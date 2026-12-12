@@ -1,24 +1,16 @@
-# Modul 4 – Einführung Python (inkl. Informationsextraktion mit RegEx)
+# A4: Python-Grundlagen
 
-> **Hinweis zur Modulstruktur:** Die Informationsextraktion mit regulären Ausdrücken (RegEx) ist kein eigenständiges Modul mehr, sondern Teil dieses Python-Moduls — als praktische Anwendung der zuvor vermittelten Python-Grundlagen. Die nachfolgenden Module wurden entsprechend durchnummeriert (siehe [Projektstruktur](Projektstruktur.md)).
+Code zur Vertiefungseinheit A4 des Kurses „Generative KI im Recht“. Die vier Notebooks bauen aufeinander auf und setzen keine Programmierkenntnisse voraus. A4.1 bis A4.3 laufen ohne API-Schlüssel; nur A4.4 braucht einen Schlüssel von Google oder OpenAI (Anleitung in der [README des Repositorys, Abschnitt 5](../README.md#5-api-schlüssel-für-openai-und-gemini)).
 
-## Lernzeit
+## Inhalt
 
-ca. 3 Stunden (2 h Python-Grundlagen + 1 h RegEx)
+| Datei | Inhalt |
+|---|---|
+| `A4.1_Datentypen_Variablen_Operatoren.ipynb` | Kommentare und Ausgabe, Datentypen (Zahlen, Text, Wahrheitswerte, `None`), Sammlungen (Tupel, Liste, Dictionary, Set), Escape-Sequenzen, Variablen, Rechen- und Vergleichsoperatoren. |
+| `A4.2_Bedingungen_Schleifen_Funktionen.ipynb` | `if`, `elif` und `else`, `while`- und `for`-Schleifen, Listen mit List Comprehension und Slicing, die wichtigsten eingebauten Funktionen und Methoden, eigene Funktionen sowie Klassen und Objekte. |
+| `A4.3_Bibliotheken_und_RegEx.ipynb` | Bibliotheken importieren und nutzen: eine Übungswebseite auslesen, die Daten mit pandas auswerten und mit matplotlib darstellen. Danach BVerfGE-Zitate mit regulären Ausdrücken finden und die zitierten Stellen im Datensatz aus B3 nachschlagen. Braucht Internet und den Ordner `data` aus B3. |
+| `A4.4_Sprachmodelle_aus_Python.ipynb` | Eine Anfrage an ein Sprachmodell von Google (Gemini) und von OpenAI aus Python heraus und die Zerlegung eines Textes in Tokens mit `tiktoken`. Braucht einen API-Schlüssel und Internet. |
 
+## Reihenfolge
 
-
-## Verwendete Materialien
-
-- `Einführung_Python.md` – Textgrundlage zu den Python-Grundlagen
-- `Informationsextraktion mit RegEx.md` – Textgrundlage zu RegEx
-- `Code/00`–`11` – aufeinander aufbauende Jupyter-Notebooks, darunter `10_Informationsextraktion _mit_RegEx.ipynb` (lauffähiges Beispiel: Extraktion von BVerfGE-Zitaten aus Fließtext, Verknüpfung mit dem Urteilsdatensatz aus Modul 03)
-- `Screencast_Einführung_in_Python.md` – Konzept für die Video-Demonstration
-
-## Hinweis zum RegEx-Teil
-
-Der RegEx-Abschnitt ist bewusst knapp gehalten: Ziel ist eine niedrigschwellige Einführung in eine einfache, textbezogene Programmierlogik — keine vertiefte Ausbildung in regulären Ausdrücken. Der Fokus liegt auf einem durchgängigen Beispiel (BVerfGE-Zitate) statt auf vollständiger RegEx-Syntax.
-
-## Bezug zu anderen Modulen
-
-Der für das RegEx-Beispiel verwendete BVerfG-Datensatz stammt aus Modul 03 (Prompt Engineering und RAG). Der Ansatz, ein RegEx-Pattern per KI-Agent erzeugen zu lassen, wird in Modul 09 (Vibe Coding) vertieft.
+Der Reihe nach von A4.1 bis A4.4. Jedes Notebook nutzt, was die vorherigen eingeführt haben; die Grundlagen aus A4.1 und A4.2 brauchen Sie auch für die Notebooks in B3.

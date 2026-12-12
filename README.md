@@ -28,8 +28,10 @@ Programmierkenntnisse setzt der Kurs nicht voraus. Die Einheit A4 beginnt bei nu
 ```
 OPENvhb_GKIR_Coding/
 ├── A4 - Vertiefung (Python-Grundlagen)/
-│   ├── Code/                  Notebooks 00 bis 11, aufeinander aufbauend
-│   └── Code 1/                Tokenisierung von Text
+│   ├── A4.1_…ipynb            Datentypen, Variablen, Operatoren
+│   ├── A4.2_…ipynb            Bedingungen, Schleifen, Funktionen
+│   ├── A4.3_…ipynb            Bibliotheken und RegEx
+│   └── A4.4_…ipynb            Sprachmodelle aus Python, Tokens
 ├── B3 - Recherche und Belegbarkeit (RAG, Deep Research)/
 │   ├── data/                  BVerfGE-Datensatz und fertige Vektoren (je 10 Dateien)
 │   ├── B3.9_…ipynb            Vektoren und semantische Suche
@@ -37,7 +39,8 @@ OPENvhb_GKIR_Coding/
 ├── B5 - Agentische Systeme/
 │   └── B5.8_Agentic_BVerfG_RAG.ipynb   Ein einfacher Rechercheagent
 ├── B7 - Vertiefung (Agentisches Programmieren,Vibe Coding)/
-│   └── Projekt1.ipynb, Projekt2.ipynb
+│   ├── B7.10_Fristrechner.ipynb   Projekt: ein einfaches Werkzeug
+│   └── B7.11_Korrekturtool.ipynb  Projekt: ein komplexeres Programm
 ├── binder/                    Einrichtung für Binder (nicht verändern)
 ├── .env.example               Vorlage für Ihre API-Schlüssel
 ├── pyproject.toml, uv.lock    Paketliste für die lokale Einrichtung
@@ -50,19 +53,10 @@ Die Spalte „Voraussetzung“ zeigt, was ein Notebook außer Python braucht. No
 
 | Notebook | Thema | Voraussetzung | |
 |---|---|---|---|
-| `Code/00_Datentypen.ipynb` | Datentypen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F00_Datentypen.ipynb) |
-| `Code/01_Methoden.ipynb` | Methoden | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F01_Methoden.ipynb) |
-| `Code/02_Operatoren.ipynb` | Operatoren | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F02_Operatoren.ipynb) |
-| `Code/03_Variablen.ipynb` | Variablen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F03_Variablen.ipynb) |
-| `Code/04_if_else_elif.ipynb` | Bedingungen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F04_if_else_elif.ipynb) |
-| `Code/05_Schleifen.ipynb` | Schleifen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F05_Schleifen.ipynb) |
-| `Code/06_Listen.ipynb` | Listen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F06_Listen.ipynb) |
-| `Code/07_Funktionen.ipynb` | Funktionen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F07_Funktionen.ipynb) |
-| `Code/08_Python_Libraries.ipynb` | Bibliotheken, Web-Scraping, Tabellen | Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F08_Python_Libraries.ipynb) |
-| `Code/09_OOP.ipynb` | Objektorientierte Programmierung | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F09_OOP.ipynb) |
-| `Code/10_Informationsextraktion _mit_RegEx.ipynb` | BVerfGE-Zitate mit regulären Ausdrücken finden | Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F10_Informationsextraktion%20_mit_RegEx.ipynb) |
-| `Code/11_KI_und_Python.ipynb` | Sprachmodelle aus Python ansprechen | OpenAI- und Gemini-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F11_KI_und_Python.ipynb) |
-| `Code 1/tokens.ipynb` | Tokenisierung von Text | Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%201%2Ftokens.ipynb) |
+| `A4.1_Datentypen_Variablen_Operatoren.ipynb` | Datentypen, Sammlungen, Variablen und Operatoren |  | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.1_Datentypen_Variablen_Operatoren.ipynb) |
+| `A4.2_Bedingungen_Schleifen_Funktionen.ipynb` | Bedingungen, Schleifen, Listen, Funktionen und Klassen |  | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.2_Bedingungen_Schleifen_Funktionen.ipynb) |
+| `A4.3_Bibliotheken_und_RegEx.ipynb` | Bibliotheken, Web-Scraping, Tabellen; BVerfGE-Zitate mit regulären Ausdrücken finden | Internet, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Bibliotheken_und_RegEx.ipynb) |
+| `A4.4_Sprachmodelle_aus_Python.ipynb` | Sprachmodelle aus Python ansprechen, Tokenisierung von Text | Gemini- oder OpenAI-Schlüssel, Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python.ipynb) |
 
 ### B3: Recherche und Belegbarkeit (RAG)
 
@@ -79,7 +73,12 @@ Die Spalte „Voraussetzung“ zeigt, was ein Notebook außer Python braucht. No
 
 ### B7: Agentisches Programmieren und Vibe Coding
 
-Die Projekt-Notebooks `Projekt1.ipynb` und `Projekt2.ipynb` sind in Vorbereitung und werden ergänzt. Für diese Einheit ist der lokale Weg über VS Code vorgesehen, weil Sie dort mit einem Coding-Agenten direkt in Ihren Dateien arbeiten.
+| Notebook | Thema | Voraussetzung |
+|---|---|---|
+| `B7.10_Fristrechner.ipynb` | Ein Coding-Agent baut einen Fristrechner für das Verwaltungsrecht | Coding-Agent |
+| `B7.11_Korrekturtool.ipynb` | Ein Coding-Agent baut ein Korrekturtool für Word-Dokumente | Coding-Agent, OpenAI-Schlüssel oder Ollama |
+
+Für diese Einheit ist der lokale Weg über VS Code vorgesehen, weil Sie dort mit einem Coding-Agenten direkt in Ihren Dateien arbeiten. Deshalb gibt es hier keine Binder-Links.
 
 ---
 
@@ -171,7 +170,7 @@ VS Code liest die Datei `.env` beim Start eines Notebooks ein. Git ignoriert sie
 
 ### Schritt 5: Notebook öffnen und den Kernel wählen
 
-Öffnen Sie links im Explorer ein Notebook, etwa `A4 - Vertiefung (Python-Grundlagen)/Code/00_Datentypen.ipynb`.
+Öffnen Sie links im Explorer ein Notebook, etwa `A4 - Vertiefung (Python-Grundlagen)/A4.1_Datentypen_Variablen_Operatoren.ipynb`.
 
 Oben rechts steht **„Kernel auswählen“** (englisch *Select Kernel*). Der Kernel ist das Python-Programm, das Ihre Zellen ausführt. Klicken Sie darauf, wählen Sie *Python-Umgebungen* und dann den Eintrag mit **`.venv`**. VS Code merkt sich die Wahl für jedes Notebook.
 
@@ -185,7 +184,7 @@ Wir ergänzen und korrigieren das Repository während des Kurses. Neue Inhalte h
 git pull
 ```
 
-Haben Sie ein Notebook verändert, das wir ebenfalls geändert haben, meldet Git einen Konflikt. Das vermeiden Sie, indem Sie für eigene Experimente eine Kopie anlegen (Rechtsklick auf das Notebook → *Kopieren* → *Einfügen*, zum Beispiel als `00_Datentypen_meine_Version.ipynb`). Kommt es trotzdem zum Konflikt, verwerfen Sie Ihre Änderungen an der Originaldatei und führen `git pull` erneut aus:
+Haben Sie ein Notebook verändert, das wir ebenfalls geändert haben, meldet Git einen Konflikt. Das vermeiden Sie, indem Sie für eigene Experimente eine Kopie anlegen (Rechtsklick auf das Notebook → *Kopieren* → *Einfügen*, zum Beispiel als `A4.1_meine_Version.ipynb`). Kommt es trotzdem zum Konflikt, verwerfen Sie Ihre Änderungen an der Originaldatei und führen `git pull` erneut aus:
 
 ```bash
 git checkout -- "<Pfad zur Datei>"
@@ -284,7 +283,7 @@ Weitere Informationen: [Dokumentation zu Google AI Studio und der Gemini API](ht
 
 **Datenschutz.** Alles, was Sie an die API schicken, verlässt Ihren Rechner und wird beim Anbieter verarbeitet. Verwenden Sie in den Übungen keine Mandantendaten und keine anderen vertraulichen Informationen.
 
-**Ohne Schlüssel** laufen alle Notebooks aus A4 außer `11_KI_und_Python.ipynb`. Sie können den Kurs also beginnen, bevor Sie sich um einen Schlüssel kümmern.
+**Ohne Schlüssel** laufen alle Notebooks aus A4 außer `A4.4_Sprachmodelle_aus_Python.ipynb`. Sie können den Kurs also beginnen, bevor Sie sich um einen Schlüssel kümmern.
 
 ---
 
