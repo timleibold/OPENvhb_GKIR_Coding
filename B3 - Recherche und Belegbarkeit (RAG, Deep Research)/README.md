@@ -1,29 +1,17 @@
-# Abschnitt 6 – Beispiel-RAG-Workflow anhand von Entscheidungen des BVerfG
+# B3: Recherche und Belegbarkeit (RAG)
 
-Abschließender, praktischer Abschnitt des Moduls „Prompt Engineering und RAG" (siehe [Modulübersicht](course/B%20-%20KI%20im%20Recht%20anwenden/B1%20-%20Prompt%20bzw.%20Kontext%20Engineering/README.md)): Ein vollständiger RAG-Workflow wird am Beispiel von Entscheidungen des Bundesverfassungsgerichts aus der amtlichen Sammlung (BVerfGE) demonstriert.
+Code zu den Vertiefungslektionen B3.9 und B3.10 des Kurses „Generative KI im Recht“. Beide Notebooks verwenden das Embedding-Modell `gemini-embedding-2` von Google mit 768 Dimensionen und brauchen einen Gemini-API-Schlüssel (Anleitung in der [README des Repositorys, Abschnitt 5](../README.md#5-api-schlüssel-für-openai-und-gemini)).
 
-## Lernzeit
+## Inhalt
 
-ca. 45 Minuten
+| Datei | Inhalt |
+|---|---|
+| `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb` | Texte in Vektoren umwandeln, Kosinus-Ähnlichkeit, semantische Suche über 30 Normen des BGB. Bereitet B3.10 vor und nutzt dieselbe Suchfunktion. |
+| `B3.10_BVerfG_RAG.ipynb` | Ein einfaches RAG-System: Suche über rund 153.000 Absätze aus BVerfG-Entscheidungen, Prompt mit nummerierten Fundstellen, Antwort durch ein Sprachmodell von Google, Prüfung der Antwort. |
+| `data/bverfge_cases_part_*.pkl` | Der BVerfGE-Datensatz in zehn Teilen als pandas-Tabellen, je Absatz mit Fundstelle, Randnummer, Aktenzeichen, Text und dem fertigen Vektor in der Spalte `Text-Embeddings`. |
 
-## Lernziele
+Die Vektoren in der Spalte `Text-Embeddings` sind vorab erzeugt. Sie müssen sie nicht selbst berechnen; das hat einmalig etwa eine Stunde gedauert und rund 5 $ gekostet.
 
-Nach Abschluss dieses Abschnitts können Sie:
+## Reihenfolge
 
-- die zuvor einzeln behandelten Bausteine (Chunking, Embeddings, semantische Suche, RAG-Prompting) an einem durchgängigen Beispiel nachvollziehen,
-- einen einfachen RAG-Workflow in Python anhand eines vorbereiteten Datensatzes nachvollziehen,
-- eine vom RAG-System generierte Antwort anhand der zugrundeliegenden Urteilsabsätze kritisch prüfen.
-
-## Verwendete Materialien
-
-- `bverfg_rag.ipynb` – Notebook mit dem Beispiel-Workflow
-- `data/` – vorbereiteter Datensatz mit BVerfGE-Urteilsabsätzen (aufgeteilt in zehn Dateien `bverfge_cases_part_*.pkl`)
-- `Screencast.md` – Konzept für die Video-Demonstration des Workflows
-
-## Bezug zu anderen Modulen
-
-Der hier verwendete Datensatz wird auch in Modul 04 (RegEx-Teil des Python-Moduls, zur Extraktion von BVerfGE-Zitaten) und in Modul 09 (Vibe Coding, als Grundlage für den Rechts-Rechercheagenten) wiederverwendet.
-
-## Status
-
-Datensatz und Grundgerüst-Notebook liegen bereits vor; die didaktische Aufbereitung (Screencast, begleitender Text) steht noch aus (siehe `Screencast.md`).
+Erst B3.9, dann B3.10. Was B3.9 an 30 Normen zeigt, wendet B3.10 auf den ganzen Datensatz an.

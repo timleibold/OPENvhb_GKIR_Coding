@@ -1,6 +1,6 @@
 # Generative KI im Recht: Begleitcode zu den Coding-Einheiten
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?urlpath=lab)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?urlpath=lab)
 
 Dieses Repository enthält den Programmcode zum OPEN vhb-Kurs „Generative KI im Recht“. Hier liegen alle Einheiten, in denen Sie selbst Code ausführen: die Python-Grundlagen, die semantische Suche mit Entscheidungen des Bundesverfassungsgerichts, ein einfacher Rechercheagent und die Projekte zum agentischen Programmieren.
 
@@ -26,16 +26,16 @@ Programmierkenntnisse setzt der Kurs nicht voraus. Die Einheit A4 beginnt bei nu
 ## 1. Was liegt wo?
 
 ```
-OpenVHB_LegalAI_Coding/
+OPENvhb_GKIR_Coding/
 ├── A4 - Vertiefung (Python-Grundlagen)/
 │   ├── Code/                  Notebooks 00 bis 11, aufeinander aufbauend
 │   └── Code 1/                Tokenisierung von Text
 ├── B3 - Recherche und Belegbarkeit (RAG, Deep Research)/
-│   ├── Code/                  Vektorisierung und semantische Suche
-│   ├── data/                  BVerfGE-Datensatz (10 Dateien)
-│   └── bverfg_rag.ipynb       Aufbereitung des Datensatzes
+│   ├── data/                  BVerfGE-Datensatz und fertige Vektoren (je 10 Dateien)
+│   ├── B3.9_…ipynb            Vektoren und semantische Suche
+│   └── B3.10_BVerfG_RAG.ipynb Ein einfaches RAG-System
 ├── B5 - Agentische Systeme/
-│   └── Rechercheagent.ipynb   Ein einfacher Rechercheagent
+│   └── B5.8_Agentic_BVerfG_RAG.ipynb   Ein einfacher Rechercheagent
 ├── B7 - Vertiefung (Agentisches Programmieren,Vibe Coding)/
 │   └── Projekt1.ipynb, Projekt2.ipynb
 ├── binder/                    Einrichtung für Binder (nicht verändern)
@@ -50,34 +50,32 @@ Die Spalte „Voraussetzung“ zeigt, was ein Notebook außer Python braucht. No
 
 | Notebook | Thema | Voraussetzung | |
 |---|---|---|---|
-| `Code/00_Datentypen.ipynb` | Datentypen | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F00_Datentypen.ipynb) |
-| `Code/01_Methoden.ipynb` | Methoden | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F01_Methoden.ipynb) |
-| `Code/02_Operatoren.ipynb` | Operatoren | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F02_Operatoren.ipynb) |
-| `Code/03_Variablen.ipynb` | Variablen | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F03_Variablen.ipynb) |
-| `Code/04_if_else_elif.ipynb` | Bedingungen | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F04_if_else_elif.ipynb) |
-| `Code/05_Schleifen.ipynb` | Schleifen | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F05_Schleifen.ipynb) |
-| `Code/06_Listen.ipynb` | Listen | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F06_Listen.ipynb) |
-| `Code/07_Funktionen.ipynb` | Funktionen | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F07_Funktionen.ipynb) |
-| `Code/08_Python_Libraries.ipynb` | Bibliotheken, Web-Scraping, Tabellen | Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F08_Python_Libraries.ipynb) |
-| `Code/09_OOP.ipynb` | Objektorientierte Programmierung | | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F09_OOP.ipynb) |
-| `Code/10_Informationsextraktion _mit_RegEx.ipynb` | BVerfGE-Zitate mit regulären Ausdrücken finden | Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F10_Informationsextraktion%20_mit_RegEx.ipynb) |
-| `Code/11_KI_und_Python.ipynb` | Sprachmodelle aus Python ansprechen | OpenAI- und Gemini-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F11_KI_und_Python.ipynb) |
-| `Code 1/tokens.ipynb` | Tokenisierung von Text | Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%201%2Ftokens.ipynb) |
+| `Code/00_Datentypen.ipynb` | Datentypen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F00_Datentypen.ipynb) |
+| `Code/01_Methoden.ipynb` | Methoden | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F01_Methoden.ipynb) |
+| `Code/02_Operatoren.ipynb` | Operatoren | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F02_Operatoren.ipynb) |
+| `Code/03_Variablen.ipynb` | Variablen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F03_Variablen.ipynb) |
+| `Code/04_if_else_elif.ipynb` | Bedingungen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F04_if_else_elif.ipynb) |
+| `Code/05_Schleifen.ipynb` | Schleifen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F05_Schleifen.ipynb) |
+| `Code/06_Listen.ipynb` | Listen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F06_Listen.ipynb) |
+| `Code/07_Funktionen.ipynb` | Funktionen | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F07_Funktionen.ipynb) |
+| `Code/08_Python_Libraries.ipynb` | Bibliotheken, Web-Scraping, Tabellen | Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F08_Python_Libraries.ipynb) |
+| `Code/09_OOP.ipynb` | Objektorientierte Programmierung | | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F09_OOP.ipynb) |
+| `Code/10_Informationsextraktion _mit_RegEx.ipynb` | BVerfGE-Zitate mit regulären Ausdrücken finden | Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F10_Informationsextraktion%20_mit_RegEx.ipynb) |
+| `Code/11_KI_und_Python.ipynb` | Sprachmodelle aus Python ansprechen | OpenAI- und Gemini-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%2F11_KI_und_Python.ipynb) |
+| `Code 1/tokens.ipynb` | Tokenisierung von Text | Internet | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FCode%201%2Ftokens.ipynb) |
 
 ### B3: Recherche und Belegbarkeit (RAG)
 
 | Notebook | Thema | Voraussetzung | |
 |---|---|---|---|
-| `Code/vektorsierung_von_text.ipynb` | Text in Vektoren umwandeln | Gemini-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FCode%2Fvektorsierung_von_text.ipynb) |
-| `B3.9_Vektorsemantischer_Aehnlichkietsvergleich.ipynb` | Kosinus-Ähnlichkeit und semantische Suche mit Gemini-Embeddings | Gemini-Schlüssel (kostenlos, siehe [Abschnitt 5](#gemini-api-schlüssel-in-google-ai-studio-erstellen-kostenloser-einstieg)) | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkietsvergleich.ipynb) |
-| `Code/semantische_suche.ipynb` | Semantische Suche mit Embeddings | Gemini- und OpenAI-Schlüssel | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FCode%2Fsemantische_suche.ipynb) |
-| `bverfg_rag.ipynb` | Aufbereitung des BVerfGE-Datensatzes | Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2Fbverfg_rag.ipynb) |
+| `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb` | Kosinus-Ähnlichkeit und semantische Suche mit `gemini-embedding-2` | Gemini-Schlüssel (kostenlos, siehe [Abschnitt 5](#gemini-api-schlüssel-in-google-ai-studio-erstellen-kostenloser-einstieg)) | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb) |
+| `B3.10_BVerfG_RAG.ipynb` | Ein einfaches RAG-System mit BVerfG-Entscheidungen | Gemini-Schlüssel, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
 
 ### B5: Agentische Systeme
 
 | Notebook | Thema | Voraussetzung | |
 |---|---|---|---|
-| `Rechercheagent.ipynb` | Ein Agent recherchiert im BVerfGE-Datensatz | OpenAI-Schlüssel, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?labpath=B5%20-%20Agentische%20Systeme%2FRechercheagent.ipynb) |
+| `B5.8_Agentic_BVerfG_RAG.ipynb` | Ein Agent recherchiert im BVerfGE-Datensatz | OpenAI-Schlüssel, Datensatz | [Binder](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B5%20-%20Agentische%20Systeme%2FB5.8_Agentic_BVerfG_RAG.ipynb) |
 
 ### B7: Agentisches Programmieren und Vibe Coding
 
@@ -136,10 +134,10 @@ Schließen Sie das Terminal danach und öffnen Sie ein neues, damit der Befehl `
 „Klonen“ bedeutet, eine vollständige Kopie des Repositorys auf Ihren Rechner zu holen. Wechseln Sie im Terminal in den Ordner, in dem der Kursordner liegen soll (zum Beispiel mit `cd Documents`), und führen Sie aus:
 
 ```bash
-git clone https://github.com/timleibold/OpenVHB_LegalAI_Coding.git
+git clone https://github.com/timleibold/OPENvhb_GKIR_Coding.git
 ```
 
-Öffnen Sie dann den neuen Ordner in VS Code: *Datei → Ordner öffnen…* und `OpenVHB_LegalAI_Coding` auswählen. Fragt VS Code, ob Sie den Autoren des Ordners vertrauen, bestätigen Sie mit „Ja“. Andernfalls lädt VS Code später Ihre API-Schlüssel nicht.
+Öffnen Sie dann den neuen Ordner in VS Code: *Datei → Ordner öffnen…* und `OPENvhb_GKIR_Coding` auswählen. Fragt VS Code, ob Sie den Autoren des Ordners vertrauen, bestätigen Sie mit „Ja“. Andernfalls lädt VS Code später Ihre API-Schlüssel nicht.
 
 > **Ohne Terminal:** In VS Code öffnen Sie die Befehlspalette (`Strg + Umschalt + P`, Mac: `Cmd + Umschalt + P`), geben „Git: Clone“ ein und fügen die Adresse oben ein. Als Notlösung ohne Git laden Sie auf GitHub über *Code → Download ZIP* ein ZIP-Archiv herunter. Spätere Aktualisierungen können Sie dann aber nicht mit einem Befehl übernehmen.
 
@@ -221,7 +219,7 @@ pip install -r binder/requirements.txt
 
 ### Starten
 
-- **Ganzes Repository:** [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OpenVHB_LegalAI_Coding.git/HEAD?urlpath=lab)
+- **Ganzes Repository:** [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?urlpath=lab)
 - **Einzelnes Notebook:** über den Link „Binder“ in den Tabellen in [Abschnitt 1](#1-was-liegt-wo).
 
 Der Start dauert meist ein bis zwei Minuten. Wurde das Repository kurz zuvor geändert, baut Binder die Umgebung neu auf; das kann zehn Minuten oder länger dauern. Lassen Sie den Tab dann geöffnet.
@@ -247,7 +245,7 @@ os.environ["OPENAI_API_KEY"] = getpass("OpenAI-API-Schlüssel: ")
 os.environ["GEMINI_API_KEY"] = getpass("Gemini-API-Schlüssel: ")
 ```
 
-Brauchen Sie nur einen der beiden Schlüssel, lassen Sie die andere Zeile weg. Die Eingabe wird weder angezeigt noch im Notebook gespeichert. **Schreiben Sie den Schlüssel nie als Text in eine Zelle**, schon gar nicht in ein Notebook, das Sie herunterladen und weitergeben. Das Notebook `Rechercheagent.ipynb` fragt den Schlüssel bereits selbst ab.
+Brauchen Sie nur einen der beiden Schlüssel, lassen Sie die andere Zeile weg. Die Eingabe wird weder angezeigt noch im Notebook gespeichert. **Schreiben Sie den Schlüssel nie als Text in eine Zelle**, schon gar nicht in ein Notebook, das Sie herunterladen und weitergeben. Das Notebook `B5.8_Agentic_BVerfG_RAG.ipynb` fragt den Schlüssel bereits selbst ab.
 
 ---
 
@@ -276,7 +274,7 @@ Die Python-Bibliothek `google-genai` liest den Schlüssel aus `GEMINI_API_KEY` o
 
 - Die Zahl der Anfragen pro Minute und pro Tag ist begrenzt. Die Grenzen gelten je Projekt, nicht je Schlüssel, und das Tageskontingent wird um Mitternacht pazifischer Zeit zurückgesetzt. Die aktuellen Werte für Ihr Projekt sehen Sie unter <https://aistudio.google.com/rate-limit>. Erscheint eine Meldung wie `429 RESOURCE_EXHAUSTED`, warten Sie kurz und führen Sie die Zelle erneut aus.
 - Im kostenlosen Kontingent darf Google Ihre Eingaben und die Antworten nach den Nutzungsbedingungen zur Verbesserung seiner Produkte verwenden, auch durch menschliche Prüfer. Für Nutzerinnen und Nutzer im EWR, in der Schweiz und im Vereinigten Königreich sehen die Bedingungen Abweichungen vor. Schicken Sie unabhängig davon **nur öffentliche Texte** (etwa Gesetzeswortlaute) an die API, keine Mandantendaten. Für vertrauliche Daten wäre ein kostenpflichtiges Projekt mit hinterlegter Abrechnung nötig.
-- Welche Modelle kostenlos nutzbar sind, steht auf der Preisseite: <https://aistudio.google.com/docs/pricing>. Das Embedding-Modell `gemini-embedding-001` aus B3.9 gehört dazu (Stand 12/2026).
+- Welche Modelle kostenlos nutzbar sind, steht auf der Preisseite: <https://aistudio.google.com/docs/pricing>. Das Embedding-Modell `gemini-embedding-2` aus B3.9 und B3.10 gehört dazu (Stand 12/2026).
 
 Weitere Informationen: [Dokumentation zu Google AI Studio und der Gemini API](https://aistudio.google.com/docs), insbesondere [„API keys“](https://aistudio.google.com/docs/api-key) und [„Rate limits“](https://aistudio.google.com/docs/rate-limits).
 
@@ -286,13 +284,15 @@ Weitere Informationen: [Dokumentation zu Google AI Studio und der Gemini API](ht
 
 **Datenschutz.** Alles, was Sie an die API schicken, verlässt Ihren Rechner und wird beim Anbieter verarbeitet. Verwenden Sie in den Übungen keine Mandantendaten und keine anderen vertraulichen Informationen.
 
-**Ohne Schlüssel** laufen alle Notebooks aus A4 außer `11_KI_und_Python.ipynb` sowie `bverfg_rag.ipynb`. Sie können den Kurs also beginnen, bevor Sie sich um einen Schlüssel kümmern.
+**Ohne Schlüssel** laufen alle Notebooks aus A4 außer `11_KI_und_Python.ipynb`. Sie können den Kurs also beginnen, bevor Sie sich um einen Schlüssel kümmern.
 
 ---
 
 ## 6. Der BVerfGE-Datensatz
 
-Im Ordner `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/` liegt ein vorbereiteter Datensatz mit Absätzen aus Entscheidungen des Bundesverfassungsgerichts aus der amtlichen Sammlung (BVerfGE). Er ist auf zehn Dateien `bverfge_cases_part_1.pkl` bis `bverfge_cases_part_10.pkl` verteilt, zusammen rund 120 MB.
+Im Ordner `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/` liegt ein vorbereiteter Datensatz mit Absätzen aus Entscheidungen des Bundesverfassungsgerichts aus der amtlichen Sammlung (BVerfGE). Er ist auf zehn Dateien `bverfge_cases_part_1.pkl` bis `bverfge_cases_part_10.pkl` verteilt, zusammen rund 360 MB. Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden.
+
+Die Spalte `Text-Embeddings` enthält für B3.10 den fertigen Vektor jedes Absatzes, erzeugt mit `gemini-embedding-2` und 768 Dimensionen.
 
 Mehrere Einheiten verwenden diesen Datensatz: das RegEx-Notebook in A4, der RAG-Teil in B3 und der Rechercheagent in B5. Die Notebooks greifen über relative Pfade auf den Ordner zu. **Verschieben oder benennen Sie die Kursordner deshalb nicht um**, sonst finden die Notebooks die Daten nicht mehr.
 
