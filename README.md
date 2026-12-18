@@ -50,8 +50,8 @@ Die Spalte „Braucht“ nennt, was ein Notebook außer Python voraussetzt. Übe
 | **A4: Python-Grundlagen** | | | |
 | `A4.1_Datentypen_Variablen_Operatoren` | Datentypen, Sammlungen, Variablen, Operatoren | nichts | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.1_Datentypen_Variablen_Operatoren.ipynb) |
 | `A4.2_Bedingungen_Schleifen_Funktionen` | Bedingungen, Schleifen, Listen, Funktionen, Klassen | nichts | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.2_Bedingungen_Schleifen_Funktionen.ipynb) |
-| `A4.3_Bibliotheken_und_RegEx` | Daten von einer Webseite auswerten; BVerfGE-Zitate mit regulären Ausdrücken finden | Internet | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Bibliotheken_und_RegEx.ipynb) |
-| `A4.4_Sprachmodelle_aus_Python` | Ein Sprachmodell aus Python ansprechen; Text in Tokens zerlegen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python.ipynb) |
+| `A4.3_Bibliotheken_und_RegEx` | Bibliotheken importieren, Gesetzestext von einer Webseite laden; BVerfGE-Zitate mit regulären Ausdrücken finden | Internet | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Bibliotheken_und_RegEx.ipynb) |
+| `A4.4_Sprachmodelle_aus_Python` | API-Schlüssel anlegen, ein Sprachmodell aus Python ansprechen, Modelle und Anweisungen vergleichen; Text in Tokens zerlegen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python.ipynb) |
 | **B3: Recherche und Belegbarkeit** | | | |
 | `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich` | Texte als Vektoren, semantische Suche in 30 BGB-Normen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb) |
 | `B3.10_BVerfG_RAG` | Ein einfaches RAG-System über rund 153.000 Absätze aus BVerfG-Entscheidungen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
@@ -223,7 +223,6 @@ Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden. D
 | `Fundstelle_Seite` | Fundstelle mit der Seite des Absatzes | BVerfGE 120, 274 (325) |
 | `Randnummer` | Randnummer des Absatzes | 238 |
 | `Text` | Text des Absatzes | |
-| `Url` | Seite der Entscheidung bei DFR | |
 | `Text-Embeddings` | fertiger Vektor des Absatzes für B3.10, erzeugt mit `gemini-embedding-2` (768 Dimensionen) | |
 
 ### Rechtliches
