@@ -46,17 +46,21 @@ def speichere_vektoren(vektoren):
 
 
 def verbinde():
-    """Gemini-Client; der Schlüssel kommt aus der Umgebung oder der .env im Hauptordner."""
+    """Gemini-Client; der Schlüssel kommt aus der .env im Hauptordner, sonst aus der Umgebung.
+
+    Die .env geht vor: VS Code lädt sie beim Start des Kernels in die Umgebung, dort bliebe ein später
+    ausgetauschter Schlüssel sonst unbemerkt der alte.
+    """
     from google import genai
 
-    for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
-        if os.environ.get(name):
-            return genai.Client(api_key=os.environ[name])
     datei = HIER.parent.parent / ".env"
     if datei.exists():
         for zeile in datei.read_text(encoding="utf-8-sig").splitlines():
             if m := re.match(r"\s*(?:GEMINI_API_KEY|GOOGLE_API_KEY)\s*=\s*[\"']?([^\"'\s]+)", zeile):
                 return genai.Client(api_key=m[1])
+    for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
+        if os.environ.get(name):
+            return genai.Client(api_key=os.environ[name])
     raise RuntimeError("Kein API-Schlüssel gefunden: GEMINI_API_KEY in der .env eintragen.")
 
 
@@ -76,8 +80,9 @@ def bette_ein(client, texte):
             return vektoren
         except errors.APIError as fehler:
             if fehler.code == 402:
-                raise RuntimeError("Das Gemini-Guthaben ist aufgebraucht. Unter https://aistudio.google.com/billing "
-                                   "aufladen und die Zelle neu starten; Fertiges bleibt erhalten.") from None
+                raise RuntimeError("Google meldet fehlendes Guthaben für den verwendeten Schlüssel. Gehört er zu dem Projekt "
+                                   "mit Guthaben (https://aistudio.google.com/api-keys)? Fertiges bleibt erhalten. "
+                                   f"Antwort von Google: {fehler.message}") from None
             if fehler.code not in (408, 429, 500, 502, 503, 504) or versuch == 11 or "PerDay" in str(fehler):
                 raise
             time.sleep(20)  # Kontingent pro Minute erschöpft oder Server überlastet

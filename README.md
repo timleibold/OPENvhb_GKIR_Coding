@@ -52,7 +52,7 @@ Die Spalte „Braucht“ nennt, was ein Notebook außer Python voraussetzt. Übe
 | `A4.4_Sprachmodelle_aus_Python_ansprechen` | API-Schlüssel anlegen, ein Sprachmodell aus Python ansprechen, Modelle und Anweisungen vergleichen; Text in Tokens zerlegen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python_ansprechen.ipynb) |
 | **B3: Recherche und Belegbarkeit** | | | |
 | `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich` | Texte als Vektoren, semantische Suche in 30 BGB-Normen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb) |
-| `B3.10_BVerfG_RAG` | Ein einfaches RAG-System über rund 153.000 Absätze aus BVerfG-Entscheidungen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
+| `B3.10_BVerfG_RAG` | Ein einfaches RAG-System über rund 97.000 Absätze aus BVerfG-Entscheidungen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
 | **B5: Agentische Systeme** | | | |
 | `B5.8_Agentic_BVerfG_RAG` | Ein Agent recherchiert im BVerfGE-Datensatz und formuliert seine Suche selbst um | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B5%20-%20Agentische%20Systeme%2FB5.8_Agentic_BVerfG_RAG.ipynb) |
 | **B7: Agentisches Programmieren** | | | |
@@ -198,18 +198,18 @@ Im Ordner `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/` liegen Ab
 
 ### Herkunft
 
-Die Texte stammen aus der Sammlung **Das Fallrecht (DFR)**, herausgegeben von Prof. Dr. Axel Tschentscher und bereitgestellt auf einem Server der Universität Bern: <https://www.servat.unibe.ch/dfr/>. DFR übernimmt neuere Entscheidungen aus der Veröffentlichung des Gerichts; ältere Texte wurden dort von Hand erfasst und geprüft. Eine Gewähr für die Übereinstimmung mit dem amtlichen Text übernimmt DFR nicht. Für Zitate maßgeblich bleibt deshalb die amtliche Sammlung.
+Texte, Randnummern, Daten und Aktenzeichen stammen von der Website des Bundesverfassungsgerichts, aus dem Verzeichnis der [amtlichen Sammlung](https://www.bundesverfassungsgericht.de/DE/Entscheidungen/EntscheidungenAusDerAmtlichenSammlung/entscheidungenAusDerAmtlichenSammlung_node.html). Code und Dokumentation der Aufbereitung stehen in `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/datenbeschaffung/`.
 
-Zitiervorschlag: Das Fallrecht (DFR), hrsg. v. A. Tschentscher, https://www.servat.unibe.ch/dfr/.
+Kurztitel, Seitenzahlen und Gliederung (Tatbestand, Entscheidungsgründe) sind, soweit vorhanden, aus der Sammlung **Das Fallrecht (DFR)** ergänzt, hrsg. v. A. Tschentscher, <https://www.servat.unibe.ch/dfr/>. Von dort stammen auch BVerfGE 34, 269 (Soraya) und wenige Textstellen, die auf der Website des Gerichts fehlen; die [README der Datenbeschaffung](B3%20-%20Recherche%20und%20Belegbarkeit%20(RAG,%20Deep%20Research)/datenbeschaffung/README.md) führt sie einzeln auf. Für Zitate maßgeblich bleibt die amtliche Sammlung.
 
 ### Umfang und Aufbau
 
 | | |
 |---|---|
-| Entscheidungen | 1.823 aus den Bänden 1 bis 199 der amtlichen Sammlung (BVerfGE) |
-| Zeitraum | 27.09.1951 bis 13.03.2025 |
-| Absätze | 153.309, je Absatz eine Zeile |
-| Dateien | `bverfge_cases_part_1.pkl` bis `bverfge_cases_part_10.pkl`, zusammen rund 360 MB |
+| Entscheidungen | 1.016 aus den Bänden 1 bis 173 der amtlichen Sammlung (BVerfGE), fast alle ab 1990; aus der Zeit davor nur 11 |
+| Zeitraum | 09.09.1951 bis 01.10.2025 |
+| Absätze | 97.027, je Absatz eine Zeile |
+| Dateien | `bverfge_cases_part_1.pkl` bis `bverfge_cases_part_10.pkl`, zusammen rund 240 MB |
 
 Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden. Die wichtigsten Spalten:
 
@@ -218,14 +218,14 @@ Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden. D
 | `Titel` | Kurzname der Entscheidung | Feuerwehrabgabe |
 | `Datum` | Datum der Entscheidung | 20.05.1959 |
 | `Aktenzeichen` | Aktenzeichen | 1 BvL 1, 7/58 |
-| `Fundstelle_Seite` | Fundstelle mit der Seite des Absatzes | BVerfGE 120, 274 (325) |
+| `Fundstelle_Seite` | Fundstelle mit der Seite des Absatzes; bei rund 20 % der Absätze nur die Anfangsseite der Entscheidung | BVerfGE 120, 274 (325) |
 | `Randnummer` | Randnummer des Absatzes | 238 |
 | `Text` | Text des Absatzes | |
 | `Text-Embeddings` | fertiger Vektor des Absatzes für B3.10, erzeugt mit `gemini-embedding-2` (768 Dimensionen) | |
 
 ### Rechtliches
 
-Gerichtsentscheidungen und amtlich verfasste Leitsätze genießen als amtliche Werke keinen urheberrechtlichen Schutz (§ 5 Abs. 1 UrhG). Rechte können aber an der Aufbereitung und an der Sammlung als Datenbank bestehen (§§ 87a ff. UrhG); DFR beansprucht solche Rechte für seine Editionsarbeit und begrüßt die unentgeltliche Nutzung für Wissenschaft und Bildung. Verwenden Sie den Datensatz deshalb nur für den Kurs und für eigene nicht kommerzielle Lehr- und Forschungszwecke, und veröffentlichen Sie ihn nicht an anderer Stelle.
+Gerichtsentscheidungen und amtlich verfasste Leitsätze genießen als amtliche Werke keinen urheberrechtlichen Schutz (§ 5 Abs. 1 UrhG). Rechte können aber an der Aufbereitung und an der Sammlung als Datenbank bestehen (§§ 87a ff. UrhG); DFR beansprucht solche Rechte für seine Editionsarbeit und begrüßt die unentgeltliche Nutzung für Wissenschaft und Bildung. Wegen der aus DFR ergänzten Angaben verwenden Sie den Datensatz bitte nur für den Kurs und für eigene nicht kommerzielle Lehr- und Forschungszwecke, und veröffentlichen Sie ihn nicht an anderer Stelle.
 
 ### Bitte beachten
 

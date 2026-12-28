@@ -6,7 +6,7 @@ Code zur Vertiefungslektion B5.8 des Kurses „Generative KI im Recht“. Das No
 
 | Datei | Inhalt |
 |---|---|
-| `B5.8_Agentic_BVerfG_RAG.ipynb` | Ein einfacher Rechercheagent: Wortsuche über rund 153.000 Absätze aus BVerfG-Entscheidungen, die Suche als Werkzeug für den Agenten, ein Zwischenspeicher mit allen Suchanfragen, Antwort mit Fundstellen wie „BVerfGE 7, 198 (205), Rn. 22.“ und deren Prüfung. |
+| `B5.8_Agentic_BVerfG_RAG.ipynb` | Ein einfacher Rechercheagent: Wortsuche über rund 97.000 Absätze aus BVerfG-Entscheidungen, die Suche als Werkzeug für den Agenten, ein Zwischenspeicher mit allen Suchanfragen, Antwort mit Fundstellen wie „BVerfGE 7, 198 (205), Rn. 22.“ und deren Prüfung. |
 
 Die Daten liegen nicht in diesem Ordner. Das Notebook lädt sie aus `../B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/`.
 

@@ -25,7 +25,7 @@ import requests
 from bs4 import BeautifulSoup
 
 HIER = Path(__file__).resolve().parent
-ALT = HIER.parent / "data"
+ALT = HIER.parent / "Archiv" / "data"
 HTML = HIER / "html"
 NEU = HIER / "data_neu"
 STATUS = HTML / "_status.json"

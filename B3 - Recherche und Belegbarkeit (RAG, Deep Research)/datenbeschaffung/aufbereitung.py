@@ -19,7 +19,7 @@ from korrekturen import (ABBILDUNGEN, FEHLENDE_ABSAETZE, GANZ_AUS_ALTDATEN, GEPR
                          UNVOLLSTAENDIGE_ABSAETZE, UNVOLLSTAENDIGE_FORMEL, berichtige, ergaenze_umlaute)
 from vektorisierung import kennung, lade_vektoren
 
-ALT = HIER.parent / "data"                  # alter Datensatz, Quelle der Zusatzmetadaten
+ALT = HIER.parent / "Archiv" / "data"      # alter Datensatz, Quelle der Zusatzmetadaten
 DATENSATZ = ORDNER / "datensatz"            # Ergebnis
 TEILE = 10
 SPALTEN = ["Aktenzeichen", "Titel", "Datum", "Fundstelle", "Fundstelle_Seite", "Aktenzeichen",
@@ -456,12 +456,12 @@ def bereite_auf(mit_altdaten=True):
     mit_altdaten=False übernimmt nichts aus dem alten Datensatz, nur amtliche Angaben.
     """
     DATENSATZ.mkdir(parents=True, exist_ok=True)
-    faelle = lies_links()
-    geladen = [f for f in faelle if html_datei(f["URL"]).exists() or mit_altdaten and f["BVerfGE"] in GANZ_AUS_ALTDATEN]
-    if not geladen:
-        raise RuntimeError("Noch keine Entscheidungen geladen. Zuerst: lade_entscheidungen()")
     print("Lade alten Datensatz ..." if mit_altdaten else "Nur amtliche Metadaten.", flush=True)
     alt = lade_alt() if mit_altdaten else {}
+    faelle = lies_links()
+    geladen = [f for f in faelle if html_datei(f["URL"]).exists() or f["BVerfGE"] in GANZ_AUS_ALTDATEN and f["BVerfGE"] in alt]
+    if not geladen:
+        raise RuntimeError("Noch keine Entscheidungen geladen. Zuerst: lade_entscheidungen()")
     register = {f["BVerfGE"]: f for f in pd.read_csv(LINKS, sep=";", dtype=str, encoding="utf-8-sig").fillna("").to_dict("records")}
     vergeben = {f["BVerfGE"] for f in faelle}
 
