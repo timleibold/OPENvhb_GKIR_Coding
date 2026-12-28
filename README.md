@@ -9,7 +9,7 @@ Der Code steht in **Jupyter-Notebooks** (Dateiendung `.ipynb`). Ein Notebook bes
 **In drei Schritten loslegen**
 
 1. Einen Arbeitsweg wählen: lokal in VS Code oder ohne Installation im Browser mit Binder ([Abschnitt 2](#2-zwei-wege-zum-arbeiten-vs-code-oder-binder)).
-2. Mit A4.1 beginnen. Die Notebooks in A4.1 bis A4.3 laufen ohne Anmeldung und ohne Schlüssel.
+2. Mit A4.3 beginnen. Dieses Notebook läuft ohne Anmeldung und ohne Schlüssel.
 3. Für die Notebooks mit Sprachmodell einen kostenlosen Gemini-API-Schlüssel anlegen ([Abschnitt 3](#3-gemini-api-schlüssel)).
 
 ---
@@ -33,7 +33,7 @@ Jede Kurseinheit hat einen eigenen Ordner. Darin liegen die Notebooks, nummerier
 
 ```
 OPENvhb_GKIR_Coding/
-├── A4 - Vertiefung (Python-Grundlagen)/                      A4.1 bis A4.4
+├── A4 - Vertiefung (Python-Grundlagen)/                      A4.3, A4.4
 ├── B3 - Recherche und Belegbarkeit (RAG, Deep Research)/     B3.9, B3.10 und der Datensatz (data/)
 ├── B5 - Agentische Systeme/                                  B5.8
 ├── B7 - Vertiefung (Agentisches Programmieren,Vibe Coding)/  B7.10, B7.11
@@ -48,10 +48,8 @@ Die Spalte „Braucht“ nennt, was ein Notebook außer Python voraussetzt. Übe
 | Notebook | Worum es geht | Braucht | |
 |---|---|---|---|
 | **A4: Python-Grundlagen** | | | |
-| `A4.1_Datentypen_Variablen_Operatoren` | Datentypen, Sammlungen, Variablen, Operatoren | nichts | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.1_Datentypen_Variablen_Operatoren.ipynb) |
-| `A4.2_Bedingungen_Schleifen_Funktionen` | Bedingungen, Schleifen, Listen, Funktionen, Klassen | nichts | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.2_Bedingungen_Schleifen_Funktionen.ipynb) |
-| `A4.3_Bibliotheken_und_RegEx` | Bibliotheken importieren, Gesetzestext von einer Webseite laden; BVerfGE-Zitate mit regulären Ausdrücken finden | Internet | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Bibliotheken_und_RegEx.ipynb) |
-| `A4.4_Sprachmodelle_aus_Python` | API-Schlüssel anlegen, ein Sprachmodell aus Python ansprechen, Modelle und Anweisungen vergleichen; Text in Tokens zerlegen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python.ipynb) |
+| `A4.3_Grundlagen_von_Python` | Datentypen, Variablen und Operatoren; Bedingungen, Schleifen, Funktionen und Klassen; Bibliotheken, Gesetzestext von einer Webseite laden, BVerfGE-Zitate mit regulären Ausdrücken finden | Internet (nur Teil 3) | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.3_Grundlagen_von_Python.ipynb) |
+| `A4.4_Sprachmodelle_aus_Python_ansprechen` | API-Schlüssel anlegen, ein Sprachmodell aus Python ansprechen, Modelle und Anweisungen vergleichen; Text in Tokens zerlegen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=A4%20-%20Vertiefung%20%28Python-Grundlagen%29%2FA4.4_Sprachmodelle_aus_Python_ansprechen.ipynb) |
 | **B3: Recherche und Belegbarkeit** | | | |
 | `B3.9_Vektorsemantischer_Aehnlichkeitsvergleich` | Texte als Vektoren, semantische Suche in 30 BGB-Normen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.9_Vektorsemantischer_Aehnlichkeitsvergleich.ipynb) |
 | `B3.10_BVerfG_RAG` | Ein einfaches RAG-System über rund 153.000 Absätze aus BVerfG-Entscheidungen | Gemini-Schlüssel | [Starten](https://mybinder.org/v2/gh/timleibold/OPENvhb_GKIR_Coding.git/HEAD?labpath=B3%20-%20Recherche%20und%20Belegbarkeit%20%28RAG%2C%20Deep%20Research%29%2FB3.10_BVerfG_RAG.ipynb) |
@@ -156,7 +154,7 @@ Git ignoriert die Datei `.env`; Ihr Schlüssel landet also nicht auf GitHub.
 
 ### Schritt 5: Notebook öffnen und Kernel wählen
 
-Öffnen Sie links im Explorer ein Notebook, etwa `A4 - Vertiefung (Python-Grundlagen)/A4.1_Datentypen_Variablen_Operatoren.ipynb`. Klicken Sie oben rechts auf **„Kernel auswählen“** (*Select Kernel*), dann auf *Python-Umgebungen* und auf den Eintrag mit **`.venv`**. Der Kernel ist das Python-Programm, das Ihre Zellen ausführt.
+Öffnen Sie links im Explorer ein Notebook, etwa `A4 - Vertiefung (Python-Grundlagen)/A4.3_Grundlagen_von_Python.ipynb`. Klicken Sie oben rechts auf **„Kernel auswählen“** (*Select Kernel*), dann auf *Python-Umgebungen* und auf den Eintrag mit **`.venv`**. Der Kernel ist das Python-Programm, das Ihre Zellen ausführt.
 
 Eine Zelle führen Sie mit dem Dreieck links neben ihr oder mit `Umschalt + Enter` aus.
 
@@ -168,7 +166,7 @@ Wir ergänzen und korrigieren das Repository während des Kurses. Neue Inhalte h
 git pull
 ```
 
-Danach einmal `uv sync`, falls sich die Paketliste geändert hat. Damit es keine Konflikte gibt, experimentieren Sie am besten in einer Kopie eines Notebooks (Rechtsklick → *Kopieren* → *Einfügen*, etwa als `A4.1_meine_Version.ipynb`). Meldet Git trotzdem einen Konflikt, verwerfen Sie Ihre Änderungen an der Originaldatei und führen `git pull` erneut aus:
+Danach einmal `uv sync`, falls sich die Paketliste geändert hat. Damit es keine Konflikte gibt, experimentieren Sie am besten in einer Kopie eines Notebooks (Rechtsklick → *Kopieren* → *Einfügen*, etwa als `A4.3_meine_Version.ipynb`). Meldet Git trotzdem einen Konflikt, verwerfen Sie Ihre Änderungen an der Originaldatei und führen `git pull` erneut aus:
 
 ```bash
 git checkout -- "<Pfad zur Datei>"
@@ -246,7 +244,7 @@ Gerichtsentscheidungen und amtlich verfasste Leitsätze genießen als amtliche W
 | Ein Modell existiert nicht oder ist nicht verfügbar (`404 NOT_FOUND`) | Google benennt Modelle regelmäßig um und schaltet ältere ab. Oft hilft schon `git pull`; sonst den Namen bei `model=` durch ein aktuelles Modell von der [Modellseite](https://aistudio.google.com/docs/models) ersetzen. |
 | `FileNotFoundError` beim Laden des Datensatzes | Ein Kursordner wurde verschoben oder umbenannt. Die ursprüngliche Ordnerstruktur wiederherstellen. |
 | `uv` wird nicht gefunden | Das Terminal nach der Installation schließen und ein neues öffnen; hilft das nicht, VS Code neu starten. |
-| Eine Zelle wartet scheinbar endlos | Das Notebook wartet auf eine Eingabe, etwa in A4.2 auf Ihren Namen oder auf den API-Schlüssel. Das Eingabefeld erscheint in VS Code oben in der Mitte des Fensters, in JupyterLab unter der Zelle. Hängt eine Zelle aus anderem Grund, mit der Stopp-Schaltfläche unterbrechen. |
+| Eine Zelle wartet scheinbar endlos | Das Notebook wartet auf eine Eingabe, etwa in A4.3 auf Ihren Namen oder auf den API-Schlüssel. Das Eingabefeld erscheint in VS Code oben in der Mitte des Fensters, in JupyterLab unter der Zelle. Hängt eine Zelle aus anderem Grund, mit der Stopp-Schaltfläche unterbrechen. |
 | Binder startet nicht | Nach einigen Minuten neu laden. Ist der kostenlose Dienst ausgelastet, hilft nur Warten oder Weg A. |
 
 ---
