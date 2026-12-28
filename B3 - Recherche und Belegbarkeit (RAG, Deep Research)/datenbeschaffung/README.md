@@ -12,7 +12,7 @@ Das Notebook `BVerfGE_Datensatz.ipynb` öffnen, Kernel `.venv` wählen und die Z
 | `daten/links.csv` | alle Einträge der amtlichen Sammlung mit Fundstelle, Datum, Aktenzeichen, Bezeichnung und Link |
 | `daten/html/` | heruntergeladene Seiten, unverändert |
 | `daten/vektoren.pkl` | neu berechnete Vektoren, damit nichts doppelt berechnet wird |
-| `daten/datensatz/` | Ergebnis im Format des alten Datensatzes und `bericht.csv` |
+| `daten/datensatz/` | Ergebnis im Format des alten Datensatzes, aber ohne die Spalte `Typ`, und `bericht.csv` |
 | `bverfg_scraper.py`, `html/`, `data_neu/` | erster Ansatz, ausgehend vom alten Datensatz; durch das Notebook ersetzt |
 
 `daten/`, `html/` und `data_neu/` stehen in `.gitignore`.
@@ -29,7 +29,7 @@ BVerfGE 34, 269 (Soraya) gibt es auf der Website nur auf Englisch, der deutsche 
 
 - **Text, Randnummer, Datum, Aktenzeichen:** vom Gericht. Weichen Register und Entscheidungsseite beim Datum ab, zählt die Mehrheit der Angaben. Rubrum, Leitsätze und Inhaltsverzeichnis sind nicht enthalten. Ein Absatz kann mehrere Randnummern tragen (`293-294`). Tabellen und Formeln, die die Website nur als Bild zeigt (15 Bilder in 5 Entscheidungen), sind abgeschrieben und, soweit möglich, rechnerisch geprüft. Zeigt die Website keine Randnummern, zählt das Skript die Absätze; fehlt nur eine einzelne Zahl, ergänzt es sie. Beides steht im Bericht.
 - **Richter:** aus den Unterschriften, bei Sondervoten aus deren Überschrift.
-- **Titel, Seite je Absatz, Typ:** aus dem alten Datensatz (`../Archiv/data`), soweit die Entscheidung dort enthalten ist. Sonst ist der Titel die amtliche Bezeichnung, die Seite die Anfangsseite, und der Typ ergibt sich aus der Gliederung (erster Hauptteil Tatbestand, danach Entscheidungsgründe). In der Stichprobe stimmte dieser Typ zu 98 % mit dem alten Datensatz überein.
+- **Titel, Seite je Absatz:** aus dem alten Datensatz (`../Archiv/data`), soweit die Entscheidung dort enthalten ist. Sonst ist der Titel die amtliche Bezeichnung und die Seite die Anfangsseite.
 - **Text-Embeddings:** nur bei gleichem Wortlaut aus dem alten Datensatz übernommen, sonst zunächst `None`. `vektorisiere()` berechnet sie mit demselben Modell (`gemini-embedding-2`, 768 Dimensionen) und derselben Textform (`title: ... | text: ...`). Erst danach den Inhalt von `daten/datensatz/` (nur die pkl-Dateien) nach `../data` kopieren; von dort lesen A4.3, B3.10 und B5.8.
 
 ## Berichtigungen

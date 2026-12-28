@@ -23,7 +23,7 @@ ALT = HIER.parent / "Archiv" / "data"      # alter Datensatz, Quelle der Zusatzm
 DATENSATZ = ORDNER / "datensatz"            # Ergebnis
 TEILE = 10
 SPALTEN = ["Aktenzeichen", "Titel", "Datum", "Fundstelle", "Fundstelle_Seite", "Aktenzeichen",
-           "Randnummer", "Typ", "Richter", "Text", "Text-Embeddings"]
+           "Randnummer", "Richter", "Text", "Text-Embeddings"]
 
 
 # ---------------------------------------------------------------- Schritt 3: HTML lesen
@@ -153,7 +153,7 @@ def namen(text):
 
 
 def lies_entscheidung(html):
-    """Liest eine Entscheidungsseite. Jeder Absatz ist ein Dict mit Randnummer, Text, Typ und Richter.
+    """Liest eine Entscheidungsseite. Jeder Absatz ist ein Dict mit Randnummer, Text, Richter und Sondervotum (ja/nein).
 
     Überschriften wie "A." oder "II." kommen wie im alten Datensatz vor den nächsten Absatz.
     Zeigt die Website keine Randnummern, werden die Absätze fortlaufend gezählt.
@@ -175,20 +175,10 @@ def lies_entscheidung(html):
     rubrum = namen("|".join(sauber(p.get_text(" ")) for p in seite.select("p.rr2")))  # falls Unterschriften fehlen
     in_gruenden = neuer_aufbau  # im alten Aufbau stehen Rubrum und Gründe im selben Abschnitt
     nach_unterschrift, sondervotum = False, None
-    folge, stelle = None, 0  # oberste Gliederungsebene: A, B, C ... oder I, II, III ...
 
     def neuer_absatz(nummer, text):
-        nonlocal folge, stelle
-        if sondervotum is not None:
-            typ = "Sondervotum"
-        else:
-            # Der erste Hauptteil enthält den Sachverhalt, die weiteren die Entscheidungsgründe.
-            if folge is None and (erste := re.match(r"(A|I)\.\s", text)):
-                folge = list("ABCDEFGHJK") if erste[1] == "A" else ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
-            elif folge and stelle + 1 < len(folge) and re.match(rf"{folge[stelle + 1]}\.\s", text):
-                stelle += 1
-            typ = "Tatbestand" if folge and stelle == 0 else "Entscheidungsgründe"
-        absaetze.append({"Randnummer": nummer, "Text": text, "Typ": [typ], "Richter": sondervotum or richter})
+        absaetze.append({"Randnummer": nummer, "Text": text, "Richter": sondervotum or richter,
+                         "Sondervotum": sondervotum is not None})
 
     # Textblöcke seit der letzten Randnummer, nachgetragene Nummern, alle Nummern der Website
     ohne_nummer, ergaenzt, gelesen = [], [], set()
@@ -268,11 +258,11 @@ def lies_entscheidung(html):
     if absaetze:
         ordne_bloecke_ein()
     richter[:] = richter or rubrum
-    anzahl = sum(a["Typ"] != ["Sondervotum"] for a in absaetze)
-    votum = max([rn_grenzen(a["Randnummer"])[1] for a in absaetze if a["Typ"] == ["Sondervotum"]], default=None)
+    anzahl = sum(not a["Sondervotum"] for a in absaetze)
+    votum = max([rn_grenzen(a["Randnummer"])[1] for a in absaetze if a["Sondervotum"]], default=None)
     if formel:
         absaetze.insert(0, {"Randnummer": "Entscheidungsformel", "Text": "\n".join(formel),
-                            "Typ": ["Entscheidungsformel"], "Richter": richter})
+                            "Richter": richter, "Sondervotum": False})
     return {"absaetze": absaetze, "gezaehlt": gezaehlt, "aufbau": "neu" if neuer_aufbau else "alt",
             "fundstelle": f"BVerfGE {fundstelle[1]}, {fundstelle[2]}" if fundstelle else None,
             "rn_bis": int(bis[1]) if bis else None, "anzahl": anzahl, "votum": votum, "ergaenzt": ergaenzt,
@@ -377,7 +367,6 @@ def baue_zeilen(fall, fundstelle, absaetze, alt):
         if i is not None:
             quelle = alt.iloc[i]
             zeile["Fundstelle_Seite"] = quelle["Fundstelle_Seite"]
-            zeile["Typ"] = list(quelle["Typ"])
             if schluessel(quelle["Text"]) == schluessel(absatz["Text"]):  # gleicher Wortlaut -> gleicher Vektor
                 zeile["Text-Embeddings"] = quelle["Text-Embeddings"]
                 gleiche += 1
@@ -414,8 +403,8 @@ def ergaenze_aus_alt(fundstelle, absaetze, alt):
         quelle = alt[alt["Randnummer"] == nummer].iloc[0]
         ziel = 0 if nummer == "Entscheidungsformel" else next(
             i for i, a in enumerate(absaetze) if a["Randnummer"] != "Entscheidungsformel" and rn_grenzen(a["Randnummer"])[0] > int(nummer))
-        absaetze.insert(ziel, {"Randnummer": nummer, "Text": quelle["Text"], "Typ": list(quelle["Typ"]),
-                               "Richter": absaetze[0]["Richter"]})
+        absaetze.insert(ziel, {"Randnummer": nummer, "Text": quelle["Text"],
+                               "Richter": absaetze[0]["Richter"], "Sondervotum": False})
         ergaenzt.append(nummer)
     if alt is not None and fundstelle in UNVOLLSTAENDIGE_ABSAETZE:
         nummer, quellen = UNVOLLSTAENDIGE_ABSAETZE[fundstelle]
@@ -469,7 +458,7 @@ def bereite_auf(mit_altdaten=True):
     for nr, fall in enumerate(geladen, 1):
         if not html_datei(fall["URL"]).exists():
             quelle = alt[fall["BVerfGE"]]
-            zeilen += [z | {"Datum": fall["Datum"], "Aktenzeichen": fall["Aktenzeichen"], "Typ": list(z["Typ"]),
+            zeilen += [z | {"Datum": fall["Datum"], "Aktenzeichen": fall["Aktenzeichen"],
                             "Richter": GANZ_AUS_ALTDATEN[fall["BVerfGE"]]} for z in quelle.to_dict("records")]
             zaehler["übernommen"] += 1
             bericht.append({"BVerfGE": fall["BVerfGE"], "Bezeichnung": fall["Bezeichnung"], "URL": fall["URL"], "Aufbau": "",

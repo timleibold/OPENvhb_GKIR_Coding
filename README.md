@@ -96,7 +96,7 @@ Die Notebooks A4.4, B3.9, B3.10 und B5.8 schicken Anfragen an Sprachmodelle von 
 - **Grenzen.** Die Zahl der Anfragen pro Minute und pro Tag ist begrenzt. Die Grenzen gelten je Projekt und werden um Mitternacht pazifischer Zeit zurückgesetzt; Ihre aktuellen Werte sehen Sie unter <https://aistudio.google.com/rate-limit>. Erscheint `429 RESOURCE_EXHAUSTED`, warten Sie kurz und führen die Zelle erneut aus.
 - **Kosten.** Für das kostenlose Kontingent brauchen Sie keine Zahlungsart. Welche Modelle kostenlos nutzbar sind, steht auf der [Preisseite](https://aistudio.google.com/docs/pricing).
 
-> **Stand: 12/2026:** Die Notebooks verwenden `gemini-embedding-2` für Vektoren sowie `gemini-3.5-flash-lite` und `gemini-3.6-flash` für Antworten. Das Embedding-Modell und `gemini-3.6-flash` gehören zum kostenlosen Kontingent; den aktuellen Stand zeigt die Preisseite.
+> **Stand: 12/2026:** Die Notebooks verwenden `gemini-embedding-2` für Vektoren sowie `gemini-3.5-flash-lite`, `gemini-3.6-flash` und `gemini-3.8-flash` für Antworten. Das Embedding-Modell, `gemini-3.6-flash` und `gemini-3.8-flash` gehören zum kostenlosen Kontingent; den aktuellen Stand zeigt die Preisseite.
 
 ---
 
@@ -200,7 +200,7 @@ Im Ordner `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/data/` liegen Ab
 
 Texte, Randnummern, Daten und Aktenzeichen stammen von der Website des Bundesverfassungsgerichts, aus dem Verzeichnis der [amtlichen Sammlung](https://www.bundesverfassungsgericht.de/DE/Entscheidungen/EntscheidungenAusDerAmtlichenSammlung/entscheidungenAusDerAmtlichenSammlung_node.html). Code und Dokumentation der Aufbereitung stehen in `B3 - Recherche und Belegbarkeit (RAG, Deep Research)/datenbeschaffung/`.
 
-Kurztitel, Seitenzahlen und Gliederung (Tatbestand, Entscheidungsgründe) sind, soweit vorhanden, aus der Sammlung **Das Fallrecht (DFR)** ergänzt, hrsg. v. A. Tschentscher, <https://www.servat.unibe.ch/dfr/>. Von dort stammen auch BVerfGE 34, 269 (Soraya) und wenige Textstellen, die auf der Website des Gerichts fehlen; die [README der Datenbeschaffung](B3%20-%20Recherche%20und%20Belegbarkeit%20(RAG,%20Deep%20Research)/datenbeschaffung/README.md) führt sie einzeln auf. Für Zitate maßgeblich bleibt die amtliche Sammlung.
+Einzelne Ergänzungen und Berichtigungen führt die [README der Datenbeschaffung](B3%20-%20Recherche%20und%20Belegbarkeit%20(RAG,%20Deep%20Research)/datenbeschaffung/README.md) auf. Für Zitate maßgeblich bleibt die amtliche Sammlung.
 
 ### Umfang und Aufbau
 
@@ -225,7 +225,7 @@ Jede Datei ist eine pandas-Tabelle und lässt sich mit `pd.read_pickle` laden. D
 
 ### Rechtliches
 
-Gerichtsentscheidungen und amtlich verfasste Leitsätze genießen als amtliche Werke keinen urheberrechtlichen Schutz (§ 5 Abs. 1 UrhG). Rechte können aber an der Aufbereitung und an der Sammlung als Datenbank bestehen (§§ 87a ff. UrhG); DFR beansprucht solche Rechte für seine Editionsarbeit und begrüßt die unentgeltliche Nutzung für Wissenschaft und Bildung. Wegen der aus DFR ergänzten Angaben verwenden Sie den Datensatz bitte nur für den Kurs und für eigene nicht kommerzielle Lehr- und Forschungszwecke, und veröffentlichen Sie ihn nicht an anderer Stelle.
+Gerichtsentscheidungen und amtlich verfasste Leitsätze genießen als amtliche Werke keinen urheberrechtlichen Schutz (§ 5 Abs. 1 UrhG). Rechte können aber an der Aufbereitung und an der Sammlung als Datenbank bestehen (§§ 87a ff. UrhG). Verwenden Sie den Datensatz bitte nur für den Kurs und für eigene nicht kommerzielle Lehr- und Forschungszwecke, und veröffentlichen Sie ihn nicht an anderer Stelle.
 
 ### Bitte beachten
 
